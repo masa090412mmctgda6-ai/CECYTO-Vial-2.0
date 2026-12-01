@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel de Usuario | CECyTO Vial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* Tarjetas educativas */
+        .usuario-page .tarjeta-educativa {
+            height: 100%;
+            background: linear-gradient(145deg, #103943, #092b35);
+            border: 1px solid rgba(66, 230, 173, .25);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .22);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .usuario-page .tarjeta-educativa:hover {
+            transform: translateY(-7px);
+            border-color: #42e6ad;
+            box-shadow: 0 12px 30px rgba(66, 230, 173, .15);
+        }
+
+        /* Imágenes */
+        .usuario-page .imagen-educativa {
+            height: 210px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 2px solid #42e6ad;
+        }
+
+        /* Interior de las tarjetas */
+        .usuario-page .tarjeta-educativa .card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        /* Categoría */
+        .usuario-page .tarjeta-educativa .badge {
+            background: #087c68 !important;
+            color: #ffffff;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: .78rem;
+            letter-spacing: .5px;
+            margin-bottom: 16px !important;
+        }
+
+        /* Título */
+        .usuario-page .tarjeta-educativa .card-title {
+            color: #8affd4 !important;
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        /* Descripción */
+        .usuario-page .tarjeta-educativa .card-text {
+            color: #eaf7f4 !important;
+            font-size: 1rem;
+            line-height: 1.85;
+            font-weight: 400;
+            margin-bottom: 22px;
+        }
+
+        /* Botón */
+        .usuario-page .tarjeta-educativa button {
+            border: 1px solid #42e6ad;
+            color: #8affd4;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 700;
+            transition: all .3s ease;
+            margin-top: auto;
+        }
+
+        .usuario-page .tarjeta-educativa button:hover {
+            background: #42e6ad;
+            color: #062b30;
+        }
+
+        /* Contenido desplegable */
+        .usuario-page .contenido-completo {
+            width: 100%;
+            color: #eaf7f4;
+            background: rgba(3, 20, 28, .55);
+            border-left: 3px solid #42e6ad;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 20px !important;
+            font-size: .97rem;
+            line-height: 1.9;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        /* Organización del contenido educativo */
+        .usuario-page .contenido-completo {
+            width: 100%;
+            margin-top: 22px !important;
+            padding: 20px;
+            background: rgba(3, 20, 28, .65);
+            border-left: 4px solid #42e6ad;
+            border-radius: 10px;
+            color: #eaf7f4;
+            line-height: 1.9;
+        }
+
+        .usuario-page .parrafo-educativo {
+            color: #eaf7f4;
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .usuario-page .parrafo-educativo:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+
+</head>
+
+<body class="usuario-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark usuario-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="usuario.html">
+                <img src="img/logo.jpeg" alt="Logo CECyTO Vial" class="logo-cecyto">
+                <span>CECyTO Vial</span>
+            </a>
+
+            <button id="btnCerrarSesion" class="btn btn-cerrar-usuario">
+                <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+            </button>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <div class="user-hero mb-5">
+            <div class="user-hero-content">
+                <span class="usuario-etiqueta">EDUCACIÓN Y SEGURIDAD VIAL</span>
+
+                <h1>
+                    ¡Bienvenido, <span id="nombreUsuario">Usuario</span>!
+                </h1>
+
+                <p>
+                    Aprende, previene y contribuye a una movilidad
+                    más segura en Villa Victoria.
+                </p>
+
+                <a href="#modulos" class="btn btn-explorar">
+                    <i class="bi bi-compass-fill"></i> Explorar contenidos
+                </a>
+            </div>
+
+            <div class="user-hero-icon">
+                <i class="bi bi-car-front-fill"></i>
+            </div>
+        </div>
+
+        <div id="mensaje" role="alert"></div>
+
+        <h2 class="text-success fw-bold mb-4" id="modulos">
+            Explora nuestros módulos
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card usuario-modulo-card h-100">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+                        class="card-img-top module-img" alt="Carretera">
+
+                    <div class="card-body">
+                        <h3 class="titulo-seccion-usuario">
+                            <i class="bi bi-journal-text"></i>
+                            Reglamento de tránsito
+                        </h3>
+                        <p class="card-text">
+                            Consulta las normas de tránsito
+                            y conoce tus responsabilidades.
+                        </p>
+                        <a href="#listaReglamento" class="btn btn-success">
+                            Consultar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card usuario-modulo-card h-100">
+                    <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=800"
+                        class="card-img-top module-img" alt="Camino rodeado de árboles">
+
+                    <div class="card-body">
+                        <h3 class="titulo-seccion-usuario">
+                            <i class="bi-exclamation-triangle"></i>
+                            Infracciones
+                        </h3>
+                        <p class="card-text">
+                            Identifica las faltas de tránsito
+                            y aprende cómo prevenirlas.
+                        </p>
+                        <a href="#listaInfracciones" class="btn btn-success">
+                            Conocer
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card usuario-modulo-card h-100">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800"
+                        class="card-img-top module-img" alt="Personas en una actividad">
+
+                    <div class="card-body">
+                        <h3 class="titulo-seccion-usuario">
+                            <i class="	bi-clipboard-check"></i>
+                            Cuestionarios
+                        </h3>
+                        <p class="card-text">
+                            Comprueba lo que has aprendido
+                            sobre educación vial.
+                        </p>
+                        <a href="#listaCuestionarios" class="btn btn-success">
+                            <i class="bi bi-clipboard-check"></i> Explorar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card usuario-modulo-card h-100">
+                    <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800"
+                        class="card-img-top module-img" alt="Movilidad en una ciudad">
+
+                    <div class="card-body">
+                        <h3 class="titulo-seccion-usuario">
+                            <i class="bi-shield-check"></i>
+                            Concientización vial
+                        </h3>
+                        <p class="card-text">
+                            Aprende medidas de prevención y
+                            recomendaciones para una movilidad segura.
+                        </p>
+                        <a href="#listaEducacion" class="btn btn-success">
+                            Aprender
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Módulo de estadísticas de seguridad vial -->
+            <div class="col-md-4">
+                <div class="card usuario-modulo-card h-100">
+
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+                        class="card-img-top module-img" alt="Gráficas y estadísticas">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h3 class="titulo-seccion-usuario">
+                            <i class="bi bi-bar-chart-line-fill"></i>
+                            Estadísticas de seguridad vial
+                        </h3>
+
+                        <p class="card-text">
+                            Consulta estadísticas y gráficas sobre los accidentes
+                            de tránsito registrados en México, utilizando
+                            información de fuentes oficiales.
+                        </p>
+
+                        <div class="mt-auto">
+                            <a href="estadisticas.html" class="btn btn-success">
+                                <i class="bi bi-graph-up-arrow"></i>
+                                Consultar estadísticas
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="col-md-4">
+                <div class="card usuario-modulo-card h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+
+                        <div class="usuario-modulo-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+
+                        <h5 class="card-title text-center">
+                            Mi historial de resultados
+                        </h5>
+
+                        <p class="card-text text-center">
+                            Consulta tus evaluaciones realizadas,
+                            puntuaciones y resultados obtenidos.
+                        </p>
+
+                        <div class="text-center mt-auto">
+                            <a href="historial.html" class="btn btn-success">
+                                Consultar historial
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+        <section class="mt-5" id="listaReglamento">
+
+            <h3 class="text-success fw-bold">
+                Reglamento de tránsito
+            </h3>
+
+            <p class="text-muted">
+                Consulta los artículos disponibles.
+            </p>
+
+            <div id="contenidoReglamento" class="row g-3">
+                <p>Cargando información...</p>
+            </div>
+
+        </section>
+
+        <section class="mt-5" id="listaInfracciones">
+
+            <h3 class="text-success fw-bold">
+                Infracciones de tránsito
+            </h3>
+
+            <div id="contenidoInfracciones" class="row g-3">
+                <p>Cargando información...</p>
+            </div>
+
+        </section>
+
+        <section class="mt-5" id="listaCuestionarios">
+
+            <h3 class="text-success fw-bold">
+                Cuestionarios disponibles
+            </h3>
+
+            <div id="contenidoCuestionarios" class="row g-3">
+                <p>Cargando información...</p>
+            </div>
+
+        </section>
+
+        <section class="mt-5" id="listaEducacion">
+
+            <h3 class="text-success fw-bold">
+                Concientización vial
+            </h3>
+
+            <p class="text-muted">
+                Conoce información importante para prevenir accidentes
+                y fomentar una movilidad responsable.
+            </p>
+
+            <div id="contenidoEducativo" class="row g-4">
+                <p>Cargando contenidos educativos...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- INFORMACIÓN INSTITUCIONAL -->
+    <section class="seccion-institucional mt-5" id="informacionInstitucional">
+
+        <div class="text-center mb-5">
+            <span class="etiqueta-institucional">
+                CECyTO Vial
+            </span>
+
+            <h2 class="titulo-institucional mt-3">
+                Información institucional y seguridad vial
+            </h2>
+
+            <p class="descripcion-institucional">
+                Conoce las instituciones, normas y acciones que contribuyen
+                a promover una movilidad segura y responsable.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- SECRETARÍA DE SEGURIDAD -->
+            <div class="col-md-6">
+                <div class="card tarjeta-institucional h-100">
+                    <div class="card-body">
+
+                        <div class="icono-institucional">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <h4>Secretaría de Seguridad del Estado de México</h4>
+
+                        <p>
+                            Es una dependencia encargada de coordinar acciones
+                            en materia de seguridad pública, prevención y
+                            protección de la integridad de las personas.
+                        </p>
+
+                        <p>
+                            También participa en acciones relacionadas con
+                            la seguridad vial y la prevención de siniestros
+                            de tránsito.
+                        </p>
+
+                        <a href="https://sseguridad.edomex.gob.mx/acerca-secretaria" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-institucional">
+                            Conocer la institución
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDUCACIÓN VIAL -->
+            <div class="col-md-6">
+                <div class="card tarjeta-institucional h-100">
+                    <div class="card-body">
+
+                        <div class="icono-institucional">
+                            <i class="bi bi-book-half"></i>
+                        </div>
+
+                        <h4>Programa de Educación Vial</h4>
+
+                        <p>
+                            La educación vial fomenta conocimientos, hábitos
+                            y conductas responsables para desplazarse de
+                            manera segura por la vía pública.
+                        </p>
+
+                        <p>
+                            La Secretaría de Seguridad promueve talleres
+                            escolares, cursos para conductores y campañas
+                            informativas de prevención.
+                        </p>
+
+                        <a href="https://sseguridad.edomex.gob.mx/educacion-vial" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-institucional">
+                            Consultar educación vial
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEGURIDAD VIAL MUNICIPAL -->
+            <div class="col-md-6">
+                <div class="card tarjeta-institucional h-100">
+                    <div class="card-body">
+
+                        <div class="icono-institucional">
+                            <i class="bi bi-signpost-2"></i>
+                        </div>
+
+                        <h4>Seguridad vial en Villa Victoria</h4>
+
+                        <p>
+                            La seguridad vial municipal requiere la
+                            participación de las autoridades y de la
+                            ciudadanía para favorecer el orden y el uso
+                            adecuado de las vialidades.
+                        </p>
+
+                        <p>
+                            El Bando Municipal de Villa Victoria establece
+                            disposiciones relacionadas con la movilidad,
+                            la circulación y la prevención de riesgos.
+                        </p>
+
+                        <a href="https://villavictoria.edomex.gob.mx/" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-institucional">
+                            Consultar portal municipal
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREVENCIÓN -->
+            <div class="col-md-6">
+                <div class="card tarjeta-institucional h-100">
+                    <div class="card-body">
+
+                        <div class="icono-institucional">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <h4>Responsabilidad ciudadana</h4>
+
+                        <p>
+                            La seguridad vial es una responsabilidad
+                            compartida. Conductores, peatones, ciclistas
+                            y motociclistas deben respetar las normas
+                            y considerar la seguridad de los demás.
+                        </p>
+
+                        <p>
+                            La prevención comienza con decisiones
+                            responsables, atención al entorno y respeto
+                            a los señalamientos viales.
+                        </p>
+
+                        <a href="https://sseguridad.edomex.gob.mx/educacion-vial" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-institucional">
+                            Aprender más
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FUENTES OFICIALES -->
+        <div class="fuentes-institucionales mt-5">
+
+            <h4>
+                <i class="bi bi-link-45deg"></i>
+                Fuentes de información oficial
+            </h4>
+
+            <ul>
+                <li>
+                    <a href="https://sseguridad.edomex.gob.mx/" target="_blank" rel="noopener noreferrer">
+                        Secretaría de Seguridad del Estado de México
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://sseguridad.edomex.gob.mx/educacion-vial" target="_blank" rel="noopener noreferrer">
+                        Programa de Educación Vial
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://smovilidad.edomex.gob.mx/" target="_blank" rel="noopener noreferrer">
+                        Secretaría de Movilidad del Estado de México
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://villavictoria.edomex.gob.mx/" target="_blank" rel="noopener noreferrer">
+                        Ayuntamiento de Villa Victoria
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <footer class="bg-dark text-white text-center p-3">
+        CECyTO Vial | Conduce con responsabilidad
+    </footer>
+
+
+
+    <script type="module">
+        import { supabase } from './js/supabase.js';
+
+        const mensaje = document.getElementById('mensaje');
+
+        async function verificarUsuario() {
+
+            const { data: sesionData, error: errorSesion } =
+                await supabase.auth.getSession();
+
+            const usuario = sesionData.session?.user;
+
+            if (errorSesion || !usuario) {
+                window.location.replace('login.html');
+                return;
+            }
+
+            const { data: perfil, error } = await supabase
+                .from('perfiles')
+                .select('nombre, rol')
+                .eq('id', usuario.id)
+                .single();
+
+            if (error || perfil?.rol !== 'usuario') {
+                await supabase.auth.signOut();
+                window.location.replace('login.html');
+                return;
+            }
+
+            document.getElementById('nombreUsuario').textContent =
+                perfil.nombre;
+
+            await Promise.all([
+                cargarReglamento(),
+                cargarInfracciones(),
+                cargarCuestionarios(),
+                cargarContenidosEducativos()
+            ]);
+        }
+
+        function mostrarMensaje(contenedor, texto) {
+            contenedor.replaceChildren();
+
+            const p = document.createElement('p');
+            p.className = 'text-muted';
+            p.textContent = texto;
+
+            contenedor.appendChild(p);
+        }
+
+        async function cargarReglamento() {
+
+            const contenedor =
+                document.getElementById('contenidoReglamento');
+
+            const { data, error } = await supabase
+                .from('reglamento')
+                .select('titulo, numero_articulo, contenido')
+                .eq('vigente', true)
+                .order('id', { ascending: true });
+
+            if (error) {
+                mostrarMensaje(contenedor, 'No se pudo cargar el reglamento.');
+                return;
+            }
+
+            contenedor.replaceChildren();
+
+            if (!data.length) {
+                mostrarMensaje(contenedor, 'Todavía no hay artículos registrados.');
+                return;
+            }
+
+            data.forEach(articulo => {
+
+                const columna = document.createElement('div');
+                columna.className = 'col-md-6';
+
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'card h-100 shadow-sm';
+
+                const cuerpo = document.createElement('div');
+                cuerpo.className = 'card-body';
+
+                const titulo = document.createElement('h5');
+                titulo.className = 'text-success';
+                titulo.textContent = articulo.titulo;
+
+                const numero = document.createElement('p');
+                numero.className = 'text-muted';
+                numero.textContent =
+                    articulo.numero_articulo
+                        ? 'Artículo ' + articulo.numero_articulo
+                        : 'Artículo del reglamento';
+
+                const contenido = document.createElement('p');
+                contenido.textContent = articulo.contenido;
+
+                cuerpo.append(titulo, numero, contenido);
+                tarjeta.appendChild(cuerpo);
+                columna.appendChild(tarjeta);
+                contenedor.appendChild(columna);
+            });
+        }
+
+        async function cargarInfracciones() {
+
+            const contenedor =
+                document.getElementById('contenidoInfracciones');
+
+            const { data, error } = await supabase
+                .from('infracciones')
+                .select('nombre, descripcion, sancion, recomendacion')
+                .eq('activo', true)
+                .order('id', { ascending: true });
+
+            if (error) {
+                mostrarMensaje(contenedor, 'No se pudieron cargar las infracciones.');
+                return;
+            }
+
+            contenedor.replaceChildren();
+
+            if (!data.length) {
+                mostrarMensaje(contenedor, 'Todavía no hay infracciones registradas.');
+                return;
+            }
+
+            data.forEach(infraccion => {
+
+                const columna = document.createElement('div');
+                columna.className = 'col-md-6';
+
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'card h-100 shadow-sm';
+
+                const cuerpo = document.createElement('div');
+                cuerpo.className = 'card-body';
+
+                const titulo = document.createElement('h5');
+                titulo.className = 'text-success';
+                titulo.textContent = infraccion.nombre;
+
+                const descripcion = document.createElement('p');
+                descripcion.textContent = infraccion.descripcion;
+
+                const sancion = document.createElement('p');
+                sancion.textContent = infraccion.sancion
+                    ? 'Sanción: ' + infraccion.sancion
+                    : 'Sanción no registrada.';
+
+                const recomendacion = document.createElement('p');
+                recomendacion.textContent = infraccion.recomendacion
+                    ? 'Recomendación: ' + infraccion.recomendacion
+                    : '';
+
+                cuerpo.append(titulo, descripcion, sancion, recomendacion);
+                tarjeta.appendChild(cuerpo);
+                columna.appendChild(tarjeta);
+                contenedor.appendChild(columna);
+            });
+        }
+
+        async function cargarCuestionarios() {
+
+            const contenedor =
+                document.getElementById('contenidoCuestionarios');
+
+            const { data, error } = await supabase
+                .from('cuestionarios')
+                .select('id, titulo, descripcion')
+                .eq('activo', true)
+                .order('id', { ascending: true });
+
+            if (error) {
+                mostrarMensaje(contenedor, 'No se pudieron cargar los cuestionarios.');
+                return;
+            }
+
+            contenedor.replaceChildren();
+
+            if (!data.length) {
+                mostrarMensaje(contenedor, 'Próximamente habrá evaluaciones disponibles.');
+                return;
+            }
+
+            data.forEach(cuestionario => {
+
+                const columna = document.createElement('div');
+                columna.className = 'col-md-6';
+
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'card h-100 shadow-sm';
+
+                const cuerpo = document.createElement('div');
+                cuerpo.className = 'card-body';
+
+                const titulo = document.createElement('h5');
+                titulo.className = 'text-success';
+                titulo.textContent = cuestionario.titulo;
+
+                const descripcion = document.createElement('p');
+                descripcion.textContent = cuestionario.descripcion || '';
+
+                const boton = document.createElement('a');
+                boton.className = 'btn btn-success mt-2';
+                boton.href = `cuestionarios.html?id=${cuestionario.id}`;
+                boton.innerHTML = '<i class="bi bi-clipboard-check"></i> Resolver evaluación';
+
+                cuerpo.append(titulo, descripcion, boton);
+                tarjeta.appendChild(cuerpo);
+                columna.appendChild(tarjeta);
+                contenedor.appendChild(columna);
+            });
+        }
+
+        // Cargar contenidos de concientización vial
+        async function cargarContenidosEducativos() {
+
+            const contenedor =
+                document.getElementById('contenidoEducativo');
+
+            const { data, error } = await supabase
+                .from('contenidos_educativos')
+                .select('titulo, categoria, descripcion, contenido, imagen_url')
+                .eq('activo', true)
+                .order('id', { ascending: false });
+
+            if (error) {
+                mostrarMensaje(
+                    contenedor,
+                    'No se pudieron cargar los contenidos educativos: ' +
+                    error.message
+                );
+                return;
+            }
+
+            contenedor.replaceChildren();
+
+            if (!data || data.length === 0) {
+                mostrarMensaje(
+                    contenedor,
+                    'Todavía no hay contenidos educativos disponibles.'
+                );
+                return;
+            }
+
+            data.forEach(item => {
+
+                const columna = document.createElement('div');
+                columna.className = 'col-md-6 col-lg-4';
+
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'card tarjeta-educativa h-100 shadow-sm';
+
+                if (item.imagen_url) {
+                    const imagen = document.createElement('img');
+                    imagen.src = item.imagen_url;
+                    imagen.alt = item.titulo;
+                    imagen.className = 'imagen-educativa';
+
+                    imagen.addEventListener('error', () => {
+                        imagen.remove();
+                    });
+
+                    tarjeta.appendChild(imagen);
+                }
+
+                const cuerpo = document.createElement('div');
+                cuerpo.className = 'card-body';
+
+                const categoria = document.createElement('span');
+                categoria.className = 'badge';
+                categoria.textContent = item.categoria || 'Educación vial';
+
+                const titulo = document.createElement('h5');
+                titulo.className = 'card-title fw-bold';
+                titulo.textContent = item.titulo;
+
+                const descripcion = document.createElement('p');
+                descripcion.className = 'card-text';
+                descripcion.textContent = item.descripcion || 'Información educativa sobre seguridad vial.';
+
+                const boton = document.createElement('button');
+                boton.className = 'btn btn-outline-success';
+                boton.textContent = 'Leer contenido';
+
+                const contenidoCompleto = document.createElement('div');
+                contenidoCompleto.className = 'mt-3 contenido-completo';
+                contenidoCompleto.hidden = true;
+
+                // Separar el contenido por párrafos
+                const parrafos = (item.contenido || '')
+                    .split(/\n+/)
+                    .filter(texto => texto.trim() !== '');
+
+                parrafos.forEach(texto => {
+                    const parrafo = document.createElement('p');
+                    parrafo.className = 'parrafo-educativo';
+                    parrafo.textContent = texto.trim();
+                    contenidoCompleto.appendChild(parrafo);
+                });
+
+                boton.addEventListener('click', () => {
+                    contenidoCompleto.hidden = !contenidoCompleto.hidden;
+
+                    boton.textContent = contenidoCompleto.hidden
+                        ? 'Leer contenido'
+                        : 'Ocultar contenido';
+                });
+
+                cuerpo.append(
+                    categoria,
+                    titulo,
+                    descripcion,
+                    boton,
+                    contenidoCompleto
+                );
+
+                tarjeta.appendChild(cuerpo);
+                columna.appendChild(tarjeta);
+                contenedor.appendChild(columna);
+            });
+        }
+
+        document.getElementById('btnCerrarSesion')
+            .addEventListener('click', async () => {
+
+                const { error } = await supabase.auth.signOut();
+
+                if (error) {
+                    mensaje.className = 'alert alert-danger';
+                    mensaje.textContent = error.message;
+                    return;
+                }
+
+                window.location.replace('login.html');
+            });
+
+        verificarUsuario();
+    </script>
+
+</body>
+
+</html>

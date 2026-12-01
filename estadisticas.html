@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas | CECyTO Vial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/estilos.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="estadisticas-page">
+
+    <nav class="navbar estadisticas-navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a class="navbar-brand d-flex align-items-center" href="usuario.html">
+                <img src="img/logo.jpeg" alt="Logo CECyTO Vial" class="logo-cecyto">
+                CECyTO Vial
+            </a>
+
+            <a href="usuario.html" class="btn btn-outline-light">
+                <i class="bi bi-arrow-left"></i> Volver al panel
+            </a>
+
+        </div>
+    </nav>
+
+    <main class="container pb-5">
+
+        <!-- ENCABEZADO -->
+        <section class="estadisticas-hero">
+            <span class="estadisticas-etiqueta">
+                <i class="bi bi-bar-chart-line-fill"></i>
+                INFORMACIÓN ESTADÍSTICA
+            </span>
+
+            <h1>Estadísticas de seguridad vial</h1>
+
+            <p>
+                Consulta información sobre los accidentes de tránsito
+                registrados en México y conoce la importancia de
+                promover una movilidad más segura y responsable.
+            </p>
+
+            <span class="badge text-bg-success">
+                Fuente: INEGI
+            </span>
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="row g-4 mb-5">
+
+            <div class="col-md-4">
+                <div class="estadistica-card">
+                    <div class="estadistica-icono">
+                        <i class="bi bi-car-front-fill"></i>
+                    </div>
+                    <p>Total de accidentes registrados</p>
+                    <h2 id="totalAccidentes">Cargando...</h2>
+                    <small class="text-secondary">Periodo 2021–2025</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="estadistica-card">
+                    <div class="estadistica-icono">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <p>Año con más accidentes</p>
+                    <h2 id="anioMayor">Cargando...</h2>
+                    <small class="text-secondary">Según los registros consultados</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="estadistica-card">
+                    <div class="estadistica-icono">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+                    <p>Periodos registrados</p>
+                    <h2 id="totalAnios">Cargando...</h2>
+                    <small class="text-secondary">Años de información</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- GRÁFICA -->
+        <section class="estadisticas-contenedor">
+
+            <h3>
+                <i class="bi bi-bar-chart-fill me-2"></i>
+                Accidentes registrados por año
+            </h3>
+
+            <div class="estadisticas-grafica">
+                <canvas id="graficaAccidentes"></canvas>
+            </div>
+
+        </section>
+
+        <!-- TABLA -->
+        <section class="estadisticas-contenedor">
+
+            <h3>
+                <i class="bi bi-table me-2"></i>
+                Registros consultados
+            </h3>
+
+            <div class="table-responsive">
+                <table class="table table-hover estadisticas-tabla">
+                    <thead>
+                        <tr>
+                            <th>Año</th>
+                            <th>Zona</th>
+                            <th>Accidentes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaEstadisticas">
+                        <tr>
+                            <td colspan="3">Cargando información...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- AVISO -->
+        <div class="estadisticas-aviso">
+            <strong>
+                <i class="bi bi-info-circle-fill me-2"></i>
+                Importante:
+            </strong>
+            Los datos presentados corresponden al ámbito nacional
+            de México y no representan exclusivamente al municipio
+            de Villa Victoria.
+        </div>
+
+    </main>
+
+    <footer class="estadisticas-footer">
+        <p class="mb-1 fw-bold">CECyTO Vial</p>
+        <p class="mb-0">Educación y responsabilidad vial</p>
+        <small>Fuente de consulta: INEGI, Estadística ATUS.</small>
+    </footer>
+
+    <script type="module">
+        import { supabase } from './js/supabase.js';
+
+        const formato = new Intl.NumberFormat('es-MX');
+
+        async function cargarEstadisticas() {
+
+            const { data, error } = await supabase
+                .from('incidentes')
+                .select('fecha, tipo, zona, cantidad, fuente')
+                .eq('verificado', true)
+                .eq('zona', 'Nacional - México')
+                .eq('tipo', 'Total anual de accidentes de tránsito')
+                .order('fecha', { ascending: true });
+
+            if (error) {
+                console.error(error);
+
+                document.getElementById('tablaEstadisticas').innerHTML =
+                    '<tr><td colspan="3">No fue posible cargar la información.</td></tr>';
+
+                return;
+            }
+
+            if (!data || data.length === 0) {
+                document.getElementById('tablaEstadisticas').innerHTML =
+                    '<tr><td colspan="3">No hay registros disponibles.</td></tr>';
+
+                return;
+            }
+
+            const registros = data.map(item => ({
+                anio: new Date(item.fecha + 'T12:00:00').getFullYear(),
+                zona: item.zona,
+                cantidad: Number(item.cantidad)
+            }));
+
+            const total = registros.reduce(
+                (suma, item) => suma + item.cantidad, 0
+            );
+
+            const mayor = registros.reduce(
+                (anterior, actual) =>
+                    actual.cantidad > anterior.cantidad ? actual : anterior
+            );
+
+            document.getElementById('totalAccidentes').textContent =
+                formato.format(total);
+
+            document.getElementById('anioMayor').textContent = mayor.anio;
+
+            document.getElementById('totalAnios').textContent =
+                registros.length;
+
+            document.getElementById('tablaEstadisticas').innerHTML =
+                registros.map(item => `
+            <tr>
+                <td>${item.anio}</td>
+                <td>${item.zona}</td>
+                <td>${formato.format(item.cantidad)}</td>
+            </tr>
+        `).join('');
+
+            const ctx = document.getElementById('graficaAccidentes');
+
+            new Chart(ctx, {
+                type: 'bar',
+
+                data: {
+                    labels: registros.map(item => item.anio),
+
+                    datasets: [{
+                        label: 'Accidentes registrados',
+                        data: registros.map(item => item.cantidad),
+                        backgroundColor: '#28764b',
+                        hoverBackgroundColor: '#174b32',
+                        borderRadius: 8,
+                        maxBarThickness: 65
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            display: true
+                        }
+                    },
+
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: value => formato.format(value)
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        cargarEstadisticas();
+    </script>
+
+</body>
+
+</html>

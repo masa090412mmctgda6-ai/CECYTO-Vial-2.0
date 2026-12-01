@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | CECyTO Vial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar navbar-dark auth-navbar">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold d-flex align-items-center"
+               href="index.html">
+
+                <img src="img/logo.jpeg"
+                     alt="Logo CECyTO Vial"
+                     class="logo-cecyto">
+
+                <span>CECyTO Vial</span>
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light auth-back">
+                <i class="me-1">←</i> Regresar al inicio
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container auth-container">
+
+        <div class="row justify-content-center align-items-center g-5">
+
+            <!-- INFORMACIÓN -->
+            <div class="col-lg-6 auth-information">
+
+                <span class="auth-label">
+                    EDUCACIÓN Y SEGURIDAD VIAL
+                </span>
+
+                <h1>
+                    Conduce con
+                    <span>responsabilidad.</span>
+                </h1>
+
+                <p class="auth-description">
+                    Aprende, conoce y fortalece tus conocimientos
+                    sobre educación vial. Inicia sesión y forma
+                    parte de una cultura de movilidad más segura.
+                </p>
+
+                <div class="auth-image-container">
+                    <img
+                        src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1000"
+                        class="auth-image"
+                        alt="Vehículo circulando por una carretera">
+                </div>
+
+                <div class="auth-message">
+                    <span class="auth-message-icon">🛣️</span>
+                    <div>
+                        <strong>Tu seguridad importa</strong>
+                        <p>Conocer las normas viales también salva vidas.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FORMULARIO -->
+            <div class="col-lg-5">
+
+                <div class="auth-card">
+
+                    <div class="auth-card-header">
+
+                        <div class="auth-icon">
+                            <span>🔐</span>
+                        </div>
+
+                        <h2>¡Bienvenido!</h2>
+
+                        <p>
+                            Ingresa tus datos para acceder a tu cuenta.
+                        </p>
+
+                    </div>
+
+                    <form id="formLogin">
+
+                        <div class="mb-4">
+                            <label for="correo" class="form-label">
+                                Correo electrónico
+                            </label>
+
+                            <input
+                                type="email"
+                                id="correo"
+                                class="form-control form-control-lg auth-input"
+                                placeholder="ejemplo@correo.com"
+                                autocomplete="email"
+                                required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="contrasena" class="form-label">
+                                Contraseña
+                            </label>
+
+                            <input
+                                type="password"
+                                id="contrasena"
+                                class="form-control form-control-lg auth-input"
+                                placeholder="Escribe tu contraseña"
+                                autocomplete="current-password"
+                                required>
+                        </div>
+
+                        <div id="mensaje"
+                             class="mb-3"
+                             role="alert"
+                             aria-live="polite">
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="btnLogin"
+                            class="btn btn-success btn-lg w-100 auth-button">
+
+                            Iniciar sesión
+                            <span class="ms-2">→</span>
+
+                        </button>
+
+                    </form>
+
+                    <div class="auth-divider">
+                        <span>¿Eres nuevo?</span>
+                    </div>
+
+                    <p class="auth-register">
+                        ¿No tienes cuenta?
+                        <a href="registro.html">
+                            Regístrate aquí
+                        </a>
+                    </p>
+
+                    <div class="auth-footer">
+                        CECyTO Vial · Educación para una movilidad segura
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FUNCIONALIDAD DE SUPABASE -->
+    <script type="module">
+        import { supabase } from './js/supabase.js';
+
+        const formulario = document.getElementById('formLogin');
+        const mensaje = document.getElementById('mensaje');
+        const boton = document.getElementById('btnLogin');
+
+        formulario.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const correo = document.getElementById('correo').value.trim();
+            const contrasena = document.getElementById('contrasena').value;
+
+            boton.disabled = true;
+            boton.textContent = 'Verificando...';
+            mensaje.textContent = '';
+
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email: correo,
+                    password: contrasena
+                });
+
+                if (error) throw error;
+
+                const { data: perfil, error: errorPerfil } = await supabase
+                    .from('perfiles')
+                    .select('rol, nombre')
+                    .eq('id', data.user.id)
+                    .single();
+
+                if (errorPerfil) {
+                    throw new Error('No se pudo consultar tu perfil. Contacta al administrador.');
+                }
+
+                if (perfil.rol === 'administrador') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'usuario.html';
+                }
+
+            } catch (error) {
+                mensaje.className = 'alert alert-danger mb-3';
+                mensaje.textContent = error.message;
+
+                boton.disabled = false;
+                boton.textContent = 'Iniciar sesión →';
+            }
+        });
+    </script>
+
+</body>
+</html>

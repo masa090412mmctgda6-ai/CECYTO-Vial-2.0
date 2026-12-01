@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionarios | CECyTO Vial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="cuestionarios-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark cuestionarios-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="usuario.html">
+                <img src="img/logo.jpeg" alt="Logo CECyTO Vial" class="logo-cecyto">
+                <span>CECyTO Vial</span>
+            </a>
+
+            <a href="usuario.html" class="btn btn-volver-cuestionarios">
+                <i class="bi bi-arrow-left"></i> Regresar
+            </a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <section class="cuestionarios-hero mb-5">
+            <div>
+                <span class="cuestionarios-etiqueta">APRENDE Y PONTE A PRUEBA</span>
+                <h1>Cuestionarios de educación vial</h1>
+                <p>
+                    Comprueba tus conocimientos sobre el reglamento,
+                    las infracciones y la prevención de accidentes.
+                </p>
+            </div>
+
+            <div class="cuestionarios-hero-icon">
+                <i class="bi bi-clipboard-check-fill"></i>
+            </div>
+        </section>
+
+        <div id="mensaje" class="alert d-none"></div>
+
+        <section class="mb-5">
+            <div class="encabezado-cuestionarios">
+                <span class="cuestionarios-etiqueta">EVALUACIONES DISPONIBLES</span>
+                <h2>Selecciona un cuestionario</h2>
+                <p>Elige una evaluación para comenzar a responder.</p>
+            </div>
+
+            <section id="listaCuestionarios">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-success"></div>
+                    <p class="mt-2">Cargando cuestionarios...</p>
+                </div>
+            </section>
+        </section>
+
+        <section id="zonaEvaluacion" class="cuestionario-panel p-4 mt-4 d-none">
+            <div class="mb-4">
+                <span class="cuestionarios-etiqueta">TU EVALUACIÓN</span>
+                <h3 id="tituloCuestionario" class="mt-2"></h3>
+                <p id="descripcionCuestionario"></p>
+            </div>
+
+            <form id="formularioCuestionario">
+                <div id="preguntas"></div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-enviar-cuestionario">
+                        <i class="bi bi-check-circle"></i> Enviar respuestas
+                    </button>
+
+                    <button type="button" id="btnCancelar" class="btn btn-cancelar-cuestionario">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section id="resultado" class="cuestionario-panel resultado-panel p-4 mt-4 d-none">
+            <div class="resultado-icono">
+                <i class="bi bi-award-fill"></i>
+            </div>
+
+            <h3 class="text-center">Resultado del cuestionario</h3>
+            <h1 id="calificacion" class="text-center my-3"></h1>
+            <p id="estadoResultado" class="text-center fs-5"></p>
+            <p id="detalleResultado" class="text-center"></p>
+
+            <button class="btn btn-enviar-cuestionario d-block mx-auto mt-4" id="btnVolver">
+                <i class="bi bi-arrow-repeat"></i> Ver otros cuestionarios
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="cuestionarios-footer">
+        CECyTO Vial | Conduce con responsabilidad
+    </footer>
+
+    <script type="module">
+        import { supabase } from './js/supabase.js';
+
+        const lista = document.getElementById('listaCuestionarios');
+        const zona = document.getElementById('zonaEvaluacion');
+        const resultado = document.getElementById('resultado');
+        const formulario = document.getElementById('formularioCuestionario');
+        const contenedorPreguntas = document.getElementById('preguntas');
+        const mensaje = document.getElementById('mensaje');
+
+        let cuestionarioActual = null;
+        let preguntasActuales = [];
+
+        function mostrarMensaje(texto, tipo = 'danger') {
+            mensaje.textContent = texto;
+            mensaje.className = `alert alert-${tipo}`;
+        }
+
+        function ocultarMensaje() {
+            mensaje.className = 'alert d-none';
+        }
+
+        async function verificarUsuario() {
+            const { data: { user }, error } = await supabase.auth.getUser();
+
+            if (error || !user) {
+                window.location.href = 'login.html';
+                return null;
+            }
+
+            return user;
+        }
+
+        async function cargarCuestionarios() {
+            const user = await verificarUsuario();
+            if (!user) return;
+
+            const { data, error } = await supabase
+                .from('cuestionarios')
+                .select('id, titulo, descripcion')
+                .eq('activo', true)
+                .order('id', { ascending: false });
+
+            if (error) {
+                lista.innerHTML = '<p class="alert alert-danger">No se pudieron cargar los cuestionarios.</p>';
+                console.error(error);
+                return;
+            }
+
+            lista.innerHTML = '';
+
+            if (!data || data.length === 0) {
+                lista.innerHTML = '<p class="alert alert-info">No hay cuestionarios disponibles.</p>';
+                return;
+            }
+
+            data.forEach(c => {
+
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'tarjeta-cuestionario mb-4';
+
+                const cuerpo = document.createElement('div');
+                cuerpo.className = 'card-body';
+
+                const titulo = document.createElement('h5');
+                titulo.className = 'titulo-cuestionario';
+                titulo.textContent = c.titulo;
+
+                const descripcion = document.createElement('p');
+                descripcion.className = 'descripcion-cuestionario';
+                descripcion.textContent = c.descripcion || 'Sin descripción.';
+
+
+                const boton = document.createElement('button');
+                boton.type = 'button';
+                boton.className = 'btn btn-primary';
+                boton.textContent = 'Resolver cuestionario';
+                boton.addEventListener('click', () => abrirCuestionario(c));
+
+                cuerpo.append(titulo, descripcion, boton);
+                tarjeta.appendChild(cuerpo);
+                lista.appendChild(tarjeta);
+            });
+        }
+
+        async function abrirCuestionario(c) {
+            ocultarMensaje();
+
+            cuestionarioActual = c;
+            resultado.classList.add('d-none');
+            lista.classList.add('d-none');
+            zona.classList.remove('d-none');
+
+            document.getElementById('tituloCuestionario').textContent = c.titulo;
+            document.getElementById('descripcionCuestionario').textContent = c.descripcion || '';
+
+            contenedorPreguntas.innerHTML = '<p>Cargando preguntas...</p>';
+
+            const { data: preguntas, error } = await supabase
+                .from('preguntas')
+                .select('id, enunciado, explicacion, orden')
+                .eq('cuestionario_id', c.id)
+                .order('orden', { ascending: true });
+
+            if (error) {
+                mostrarMensaje('No se pudieron cargar las preguntas.');
+                console.error(error);
+                return;
+            }
+
+            if (!preguntas || preguntas.length === 0) {
+                contenedorPreguntas.innerHTML = '<p class="alert alert-warning">Este cuestionario todavía no tiene preguntas.</p>';
+                return;
+            }
+
+            preguntasActuales = [];
+
+            const ids = preguntas.map(p => p.id);
+
+            const { data: opciones, error: errorOpciones } = await supabase
+                .from('opciones_publicas')
+                .select('id, pregunta_id, texto')
+                .in('pregunta_id', ids);
+
+            if (errorOpciones) {
+                mostrarMensaje('No se pudieron cargar las opciones.');
+                console.error(errorOpciones);
+                return;
+            }
+
+            preguntasActuales = preguntas;
+
+            contenedorPreguntas.innerHTML = '';
+
+            preguntas.forEach((p, indice) => {
+                const bloque = document.createElement('div');
+                bloque.className = 'border rounded p-3 mb-3';
+
+                const titulo = document.createElement('h5');
+                titulo.textContent = `${indice + 1}. ${p.enunciado}`;
+
+                bloque.appendChild(titulo);
+
+                const opcionesPregunta = opciones.filter(o => o.pregunta_id === p.id);
+
+                opcionesPregunta.forEach(o => {
+                    const etiqueta = document.createElement('label');
+                    etiqueta.className = 'd-block border rounded p-2 mb-2';
+
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = `pregunta_${p.id}`;
+                    radio.value = o.id;
+                    radio.required = true;
+                    radio.className = 'form-check-input me-2';
+
+                    const texto = document.createTextNode(o.texto);
+
+                    etiqueta.append(radio, texto);
+                    bloque.appendChild(etiqueta);
+                });
+
+                contenedorPreguntas.appendChild(bloque);
+            });
+        }
+
+        formulario.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            ocultarMensaje();
+
+            const respuestas = [];
+
+            for (const p of preguntasActuales) {
+                const seleccion = formulario.querySelector(
+                    `input[name="pregunta_${p.id}"]:checked`
+                );
+
+                if (!seleccion) {
+                    mostrarMensaje('Debes responder todas las preguntas.', 'warning');
+                    return;
+                }
+
+                respuestas.push({
+                    pregunta_id: p.id,
+                    opcion_id: Number(seleccion.value)
+                });
+            }
+
+            const { data, error } = await supabase.rpc(
+                'calificar_cuestionario',
+                {
+                    p_cuestionario_id: cuestionarioActual.id,
+                    p_respuestas: respuestas
+                }
+            );
+
+            if (error) {
+                mostrarMensaje('No se pudo calificar el cuestionario: ' + error.message);
+                console.error(error);
+                return;
+            }
+
+            const r = data[0];
+
+            zona.classList.add('d-none');
+            resultado.classList.remove('d-none');
+
+            document.getElementById('calificacion').textContent =
+                `${Number(r.puntuacion).toFixed(2)} / 100`;
+
+            document.getElementById('estadoResultado').textContent =
+                r.aprobado ? '¡Felicidades! Has aprobado.' : 'No alcanzaste la calificación aprobatoria.';
+
+            document.getElementById('estadoResultado').className =
+                r.aprobado
+                    ? 'text-center fs-5 text-success'
+                    : 'text-center fs-5 text-danger';
+
+            document.getElementById('detalleResultado').textContent =
+                `Respuestas correctas: ${Number(r.puntuacion) * Number(r.total_pregunta) / 100} de ${r.total_pregunta}.`;
+        });
+
+        document.getElementById('btnCancelar').addEventListener('click', () => {
+            zona.classList.add('d-none');
+            lista.classList.remove('d-none');
+            ocultarMensaje();
+        });
+
+        document.getElementById('btnVolver').addEventListener('click', () => {
+            resultado.classList.add('d-none');
+            lista.classList.remove('d-none');
+            ocultarMensaje();
+            cargarCuestionarios();
+        });
+
+        cargarCuestionarios();
+    </script>
+
+</body>
+
+</html>

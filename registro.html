@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro | CECyTO Vial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="auth-page">
+
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                CECyTO Vial
+            </a>
+
+            <a href="index.html" class="btn btn-outline-light">
+                Regresar al inicio
+            </a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <div class="row justify-content-center align-items-center g-4">
+
+            <div class="col-lg-5">
+                <div class="card shadow-lg border-0 rounded-4">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <h2 class="text-center fw-bold mb-2">
+                            Crear una cuenta
+                        </h2>
+
+                        <p class="text-center text-muted mb-4">
+                            Únete a nuestra comunidad vial.
+                        </p>
+
+                        <form id="formRegistro">
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Nombre
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nombre"
+                                    class="form-control"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Apellidos
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="apellidos"
+                                    class="form-control"
+                                    maxlength="150"
+                                    required
+                                >
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Correo electrónico
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="correo"
+                                    class="form-control"
+                                    required
+                                >
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Contraseña
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="contrasena"
+                                    class="form-control"
+                                    minlength="8"
+                                    required
+                                >
+
+                                <small class="text-muted">
+                                    Mínimo 8 caracteres.
+                                </small>
+                            </div>
+
+                            <div id="mensaje"
+                                 role="alert"
+                                 aria-live="polite"
+                                 class="mb-3"></div>
+
+                            <button
+                                type="submit"
+                                id="btnRegistro"
+                                class="btn btn-success btn-lg w-100">
+                                Crear cuenta
+                            </button>
+
+                        </form>
+
+                        <hr>
+
+                        <p class="text-center mb-0">
+                            ¿Ya tienes cuenta?
+                            <a href="login.html"
+                               class="text-success fw-bold">
+                                Inicia sesión
+                            </a>
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000"
+                    class="img-fluid rounded-4 shadow"
+                    alt="Carretera y paisaje"
+                >
+
+                <h2 class="mt-4 fw-bold text-success">
+                    Aprende. Previene. Conduce.
+                </h2>
+
+                <p>
+                    En CECyTO Vial promovemos el respeto al
+                    reglamento de tránsito y la prevención
+                    de accidentes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script type="module">
+        import { supabase } from './js/supabase.js';
+
+        const formulario = document.getElementById('formRegistro');
+        const mensaje = document.getElementById('mensaje');
+        const boton = document.getElementById('btnRegistro');
+
+        formulario.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const apellidos = document.getElementById('apellidos').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const contrasena = document.getElementById('contrasena').value;
+
+            if (!nombre || !apellidos) {
+                mensaje.className = 'alert alert-danger';
+                mensaje.textContent = 'Completa tu nombre y apellidos.';
+                return;
+            }
+
+            boton.disabled = true;
+            boton.textContent = 'Registrando...';
+
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email: correo,
+                    password: contrasena,
+                    options: {
+                        data: {
+                            nombre: nombre,
+                            apellidos: apellidos
+                        }
+                    }
+                });
+
+                if (error) throw error;
+
+                mensaje.className = 'alert alert-success';
+
+                if (data.session) {
+                    mensaje.textContent = 'Cuenta creada correctamente. Ya puedes iniciar sesión.';
+                } else {
+                    mensaje.textContent = 'Cuenta creada. Revisa tu correo y confirma el registro antes de iniciar sesión.';
+                }
+
+                formulario.reset();
+
+            } catch (error) {
+                mensaje.className = 'alert alert-danger';
+                mensaje.textContent = error.message;
+
+            } finally {
+                boton.disabled = false;
+                boton.textContent = 'Crear cuenta';
+            }
+        });
+    </script>
+
+</body>
+</html>

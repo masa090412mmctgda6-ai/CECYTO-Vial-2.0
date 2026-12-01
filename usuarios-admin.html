@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar usuarios | CECyTO Vial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="usuarios-admin-page">
+
+    <nav class="navbar navbar-dark usuarios-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="admin.html">
+                <img src="img/logo.jpeg" alt="Logo CECyTO Vial" class="logo-cecyto">
+                <span>CECyTO Vial | Administrador</span>
+            </a>
+
+            <a href="admin.html" class="btn btn-regresar">
+                Regresar al panel
+            </a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <div class="usuarios-encabezado text-center">
+            <span class="usuarios-etiqueta">GESTIÓN DE CUENTAS</span>
+            <h2>Administración de usuarios</h2>
+            <p>Consulta y revisa los usuarios registrados en CECyTO Vial.</p>
+        </div>
+
+        <div class="card usuarios-card">
+            <div class="card-body">
+
+                <input type="text" id="busqueda" class="form-control buscador-usuarios mb-3"
+                    placeholder="Buscar por nombre o apellidos...">
+
+                <div id="mensaje" class="alert alert-info">
+                    Cargando usuarios...
+                </div>
+
+                <div class="table-responsive usuarios-tabla-contenedor">
+                    <table class="table tabla-usuarios">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellidos</th>
+                                <th>Rol</th>
+                                <th>Fecha de registro</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaUsuarios"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module">
+        import { supabase } from './js/supabase.js';
+
+        const tabla = document.getElementById('tablaUsuarios');
+        const mensaje = document.getElementById('mensaje');
+        const busqueda = document.getElementById('busqueda');
+
+        let usuarios = [];
+
+        async function verificarAdministrador() {
+            const { data: sesion, error: errorSesion } =
+                await supabase.auth.getUser();
+
+            if (errorSesion || !sesion.user) {
+                window.location.href = 'index.html';
+                return false;
+            }
+
+            const { data: perfil, error } = await supabase
+                .from('perfiles')
+                .select('rol')
+                .eq('id', sesion.user.id)
+                .single();
+
+            if (error || !perfil || perfil.rol !== 'administrador') {
+                alert('No tienes permiso para acceder a este apartado.');
+                window.location.href = 'usuario.html';
+                return false;
+            }
+
+            return true;
+        }
+
+        async function cargarUsuarios() {
+            const { data, error } = await supabase
+                .from('perfiles')
+                .select('id, nombre, apellidos, rol, fecha_registro')
+                .order('fecha_registro', { ascending: false });
+
+            if (error) {
+                mensaje.className = 'alert alert-danger';
+                mensaje.textContent = 'Error al cargar usuarios: ' + error.message;
+                return;
+            }
+
+            usuarios = data || [];
+            mostrarUsuarios(usuarios);
+        }
+
+        function mostrarUsuarios(lista) {
+            tabla.replaceChildren();
+
+            if (lista.length === 0) {
+                mensaje.className = 'alert alert-warning';
+                mensaje.textContent = 'No se encontraron usuarios.';
+                return;
+            }
+
+            mensaje.className = 'alert alert-success';
+            mensaje.textContent = 'Usuarios encontrados: ' + lista.length;
+
+            lista.forEach(usuario => {
+                const fila = document.createElement('tr');
+
+                const valores = [
+                    usuario.nombre || '',
+                    usuario.apellidos || '',
+                    usuario.rol || '',
+                    usuario.fecha_registro
+                        ? new Date(usuario.fecha_registro).toLocaleDateString('es-MX')
+                        : 'No disponible'
+                ];
+
+                valores.forEach(valor => {
+                    const celda = document.createElement('td');
+                    celda.textContent = valor;
+                    fila.appendChild(celda);
+                });
+
+                tabla.appendChild(fila);
+            });
+        }
+
+        busqueda.addEventListener('input', () => {
+            const texto = busqueda.value.toLowerCase().trim();
+
+            const filtrados = usuarios.filter(usuario => {
+                const nombreCompleto =
+                    `${usuario.nombre || ''} ${usuario.apellidos || ''}`.toLowerCase();
+
+                return nombreCompleto.includes(texto);
+            });
+
+            mostrarUsuarios(filtrados);
+        });
+
+        async function iniciar() {
+            const autorizado = await verificarAdministrador();
+
+            if (autorizado) {
+                await cargarUsuarios();
+            }
+        }
+
+        iniciar();
+    </script>
+
+</body>
+
+</html>

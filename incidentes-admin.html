@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar incidentes | CECyTO Vial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="incidentes-admin-page">
+
+<nav class="navbar navbar-dark incidentes-navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="admin.html">
+            <img src="img/logo.jpeg" alt="Logo CECyTO Vial" class="logo-cecyto">
+            <span>CECyTO Vial | Administrador</span>
+        </a>
+
+        <a href="admin.html" class="btn btn-regresar">
+            Regresar al panel
+        </a>
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <h2 class="text-center mb-4">Administración de incidentes viales</h2>
+
+    <div class="card incidentes-card mb-4">
+        <div class="card-header incidentes-card-header">
+            Registrar o editar incidente
+        </div>
+
+        <div class="card-body">
+
+            <form id="formIncidente">
+
+                <input type="hidden" id="id">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" id="fecha" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Tipo de incidente</label>
+                        <input type="text" id="tipo" class="form-control"
+                            placeholder="Ej. Choque, atropellamiento..." required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Descripción</label>
+                        <textarea id="descripcion" class="form-control"
+                            rows="3" required></textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Zona</label>
+                        <input type="text" id="zona" class="form-control"
+                            placeholder="Ej. Villa Victoria centro" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Cantidad</label>
+                        <input type="number" id="cantidad" class="form-control"
+                            min="1" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Fuente de información</label>
+                        <textarea id="fuente" class="form-control"
+                            rows="2" required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-success">
+                        Guardar incidente
+                    </button>
+
+                    <button type="button" id="cancelar"
+                        class="btn btn-secondary">
+                        Cancelar edición
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="mensajeFormulario" class="mt-3"></div>
+
+        </div>
+    </div>
+
+    <h4 class="titulo-tabla">Incidentes registrados</h4>
+
+    <div id="mensaje" class="alert alert-info">
+        Cargando incidentes...
+    </div>
+
+    <div class="table-responsive tabla-contenedor">
+        <table class="table tabla-incidentes">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th>Zona</th>
+                    <th>Cantidad</th>
+                    <th>Fuente</th>
+                    <th>Verificado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaIncidentes"></tbody>
+        </table>
+    </div>
+
+</main>
+
+<script type="module">
+import { supabase } from './js/supabase.js';
+
+const formulario = document.getElementById('formIncidente');
+const tabla = document.getElementById('tablaIncidentes');
+const mensaje = document.getElementById('mensaje');
+const mensajeFormulario = document.getElementById('mensajeFormulario');
+
+let incidentes = [];
+
+async function verificarAdministrador() {
+    const { data: sesion, error: errorSesion } =
+        await supabase.auth.getUser();
+
+    if (errorSesion || !sesion.user) {
+        window.location.href = 'index.html';
+        return false;
+    }
+
+    const { data: perfil, error } = await supabase
+        .from('perfiles')
+        .select('rol')
+        .eq('id', sesion.user.id)
+        .single();
+
+    if (error || !perfil || perfil.rol !== 'administrador') {
+        alert('No tienes permiso para acceder.');
+        window.location.href = 'usuario.html';
+        return false;
+    }
+
+    return true;
+}
+
+function mostrarMensaje(texto, tipo = 'success') {
+    mensajeFormulario.className = 'alert alert-' + tipo + ' mt-3';
+    mensajeFormulario.textContent = texto;
+}
+
+async function cargarIncidentes() {
+    const { data, error } = await supabase
+        .from('incidentes')
+        .select('*')
+        .order('fecha', { ascending: false });
+
+    if (error) {
+        mensaje.className = 'alert alert-danger';
+        mensaje.textContent = 'Error: ' + error.message;
+        return;
+    }
+
+    incidentes = data || [];
+    mostrarIncidentes();
+}
+
+function crearCelda(fila, valor) {
+    const celda = document.createElement('td');
+    celda.textContent = valor ?? '';
+    fila.appendChild(celda);
+}
+
+function mostrarIncidentes() {
+    tabla.replaceChildren();
+
+    if (incidentes.length === 0) {
+        mensaje.textContent = 'No hay incidentes registrados.';
+        return;
+    }
+
+    mensaje.className = 'alert alert-info';
+    mensaje.textContent = 'Total de incidentes: ' + incidentes.length;
+
+    incidentes.forEach(incidente => {
+        const fila = document.createElement('tr');
+
+        crearCelda(fila, incidente.fecha);
+        crearCelda(fila, incidente.tipo);
+        crearCelda(fila, incidente.descripcion);
+        crearCelda(fila, incidente.zona);
+        crearCelda(fila, incidente.cantidad);
+        crearCelda(fila, incidente.fuente);
+
+        const estado = document.createElement('td');
+        estado.textContent = incidente.verificado ? 'Verificado' : 'Pendiente';
+        estado.className = incidente.verificado
+            ? 'text-success fw-bold'
+            : 'text-warning fw-bold';
+        fila.appendChild(estado);
+
+        const acciones = document.createElement('td');
+
+        const editar = document.createElement('button');
+        editar.textContent = 'Editar';
+        editar.className = 'btn btn-warning btn-sm m-1';
+        editar.addEventListener('click', () => editarIncidente(incidente));
+
+        const verificar = document.createElement('button');
+        verificar.textContent = incidente.verificado
+            ? 'Quitar verificación'
+            : 'Verificar';
+        verificar.className = 'btn btn-info btn-sm m-1';
+        verificar.addEventListener('click', () =>
+            cambiarVerificacion(incidente)
+        );
+
+        const eliminar = document.createElement('button');
+        eliminar.textContent = 'Eliminar';
+        eliminar.className = 'btn btn-danger btn-sm m-1';
+        eliminar.addEventListener('click', () =>
+            eliminarIncidente(incidente.id)
+        );
+
+        acciones.append(editar, verificar, eliminar);
+        fila.appendChild(acciones);
+
+        tabla.appendChild(fila);
+    });
+}
+
+formulario.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    const id = document.getElementById('id').value;
+
+    const datos = {
+        fecha: document.getElementById('fecha').value,
+        tipo: document.getElementById('tipo').value.trim(),
+        descripcion: document.getElementById('descripcion').value.trim(),
+        zona: document.getElementById('zona').value.trim(),
+        cantidad: Number(document.getElementById('cantidad').value),
+        fuente: document.getElementById('fuente').value.trim()
+    };
+
+    if (datos.cantidad < 1 || !Number.isInteger(datos.cantidad)) {
+        mostrarMensaje('La cantidad debe ser un número entero positivo.', 'warning');
+        return;
+    }
+
+    let resultado;
+
+    if (id) {
+        resultado = await supabase
+            .from('incidentes')
+            .update(datos)
+            .eq('id', id);
+    } else {
+        resultado = await supabase
+            .from('incidentes')
+            .insert([{
+                ...datos,
+                verificado: false
+            }]);
+    }
+
+    if (resultado.error) {
+        mostrarMensaje('Error: ' + resultado.error.message, 'danger');
+        return;
+    }
+
+    mostrarMensaje('Incidente guardado correctamente.');
+    limpiarFormulario();
+    await cargarIncidentes();
+});
+
+function editarIncidente(incidente) {
+    document.getElementById('id').value = incidente.id;
+    document.getElementById('fecha').value = incidente.fecha;
+    document.getElementById('tipo').value = incidente.tipo;
+    document.getElementById('descripcion').value = incidente.descripcion;
+    document.getElementById('zona').value = incidente.zona;
+    document.getElementById('cantidad').value = incidente.cantidad;
+    document.getElementById('fuente').value = incidente.fuente;
+
+    mostrarMensaje('Editando incidente número ' + incidente.id, 'info');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function cambiarVerificacion(incidente) {
+    const nuevoEstado = !incidente.verificado;
+
+    const { error } = await supabase
+        .from('incidentes')
+        .update({ verificado: nuevoEstado })
+        .eq('id', incidente.id);
+
+    if (error) {
+        mostrarMensaje('Error: ' + error.message, 'danger');
+        return;
+    }
+
+    await cargarIncidentes();
+}
+
+async function eliminarIncidente(id) {
+    if (!confirm('¿Seguro que deseas eliminar este incidente?')) {
+        return;
+    }
+
+    const { error } = await supabase
+        .from('incidentes')
+        .delete()
+        .eq('id', id);
+
+    if (error) {
+        mostrarMensaje('Error: ' + error.message, 'danger');
+        return;
+    }
+
+    mostrarMensaje('Incidente eliminado correctamente.');
+    await cargarIncidentes();
+}
+
+function limpiarFormulario() {
+    formulario.reset();
+    document.getElementById('id').value = '';
+}
+
+document.getElementById('cancelar').addEventListener('click', () => {
+    limpiarFormulario();
+    mensajeFormulario.textContent = '';
+    mensajeFormulario.className = 'mt-3';
+});
+
+async function iniciar() {
+    const autorizado = await verificarAdministrador();
+
+    if (autorizado) {
+        await cargarIncidentes();
+    }
+}
+
+iniciar();
+</script>
+
+</body>
+</html>

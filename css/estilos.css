@@ -1,0 +1,4125 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+}
+
+.hero {
+    background: linear-gradient(135deg, #173b32, #28634c);
+    color: white;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+footer {
+    margin-top: 30px;
+}
+
+
+
+
+/* ESTILOS DE AUTENTICACIÓN */
+
+.auth-page {
+    background-color: #f1f5f2;
+    min-height: 100vh;
+}
+
+.auth-page .card {
+    background-color: #ffffff;
+}
+
+.auth-page .form-control {
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.auth-page .btn-success {
+    background-color: #176b45;
+    border-color: #176b45;
+    font-weight: bold;
+}
+
+.auth-page .btn-success:hover {
+    background-color: #104d32;
+}
+
+.auth-page img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.auth-page a {
+    text-decoration: none;
+}
+
+
+
+/* =================================
+   PANELES CECyTO VIAL
+================================= */
+
+.dashboard-page {
+    background-color: #f1f5f2;
+    min-height: 100vh;
+}
+
+.dashboard-page .dashboard-card {
+    border: none;
+    border-left: 5px solid #176b45;
+    border-radius: 12px;
+    transition: transform 0.3s;
+}
+
+.dashboard-page .dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-page .dashboard-card h2 {
+    color: #176b45;
+    font-weight: bold;
+    font-size: 35px;
+}
+
+.dashboard-page .card {
+    border: none;
+    border-radius: 12px;
+}
+
+.dashboard-page .btn-success {
+    background-color: #176b45;
+    border-color: #176b45;
+}
+
+.user-hero {
+    background: linear-gradient(
+        120deg,
+        #104d32,
+        #258052
+    );
+}
+
+.module-img {
+    height: 210px;
+    object-fit: cover;
+}
+
+.dashboard-page footer {
+    margin-top: 50px;
+}
+
+
+
+
+
+
+
+/* =====================================
+   ANIMACIONES DEL PANEL CECYTO VIAL
+===================================== */
+
+/* Fondo animado */
+body.dashboard-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #071b24, #102f3b, #071b24);
+    background-size: 300% 300%;
+    animation: fondoMovimiento 14s ease infinite;
+    color: #f1f5f9;
+}
+
+@keyframes fondoMovimiento {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Luces ambientales */
+body.dashboard-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 220, 150, .16), transparent 30%),
+        radial-gradient(circle at 85% 70%, rgba(0, 150, 255, .14), transparent 35%),
+        radial-gradient(circle at 50% 100%, rgba(0, 255, 170, .08), transparent 35%);
+    animation: lucesMovimiento 10s ease-in-out infinite alternate;
+}
+
+@keyframes lucesMovimiento {
+    from {
+        transform: scale(1);
+        opacity: .6;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* Efecto de carretera */
+body.dashboard-page::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00e5a0,
+        #ffffff,
+        #00e5a0,
+        transparent
+    );
+    background-size: 200% 100%;
+    animation: carreteraLuz 5s linear infinite;
+}
+
+@keyframes carreteraLuz {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Barra de navegación */
+.dashboard-page .navbar {
+    background: rgba(3, 18, 27, .85) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, .25);
+}
+
+/* Títulos */
+.dashboard-page h1 {
+    color: #42e6ad !important;
+    text-shadow: 0 0 18px rgba(0, 230, 160, .25);
+}
+
+.dashboard-page h4,
+.dashboard-page h5 {
+    color: #ffffff;
+}
+
+.dashboard-page p {
+    color: #c4d2dc;
+}
+
+/* Tarjetas de estadísticas y módulos */
+.dashboard-page .card {
+    background: rgba(16, 45, 57, .78);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .22);
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+    animation: aparecerTarjeta .8s ease both;
+}
+
+/* Aparición gradual */
+@keyframes aparecerTarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Elevación al pasar el cursor */
+.dashboard-page .card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(0, 230, 160, .7);
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .35),
+        0 0 20px rgba(0, 230, 160, .12);
+}
+
+/* Números de estadísticas */
+.dashboard-page .card h2 {
+    color: #45e6b0;
+    font-size: 2.4rem;
+    font-weight: 800;
+    text-shadow: 0 0 15px rgba(0, 230, 160, .25);
+    transition: transform .3s ease;
+}
+
+.dashboard-page .card:hover h2 {
+    transform: scale(1.08);
+}
+
+/* Botones */
+.dashboard-page .btn-success {
+    background: linear-gradient(135deg, #00a878, #00c98b);
+    border: none;
+    color: #06251d;
+    font-weight: 700;
+    transition: all .3s ease;
+}
+
+.dashboard-page .btn-success:hover {
+    background: linear-gradient(135deg, #00d99b, #48f0ba);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(0, 230, 160, .3);
+}
+
+.dashboard-page .btn-warning {
+    transition: all .3s ease;
+}
+
+.dashboard-page .btn-warning:hover {
+    transform: scale(1.05);
+}
+
+/* Mensajes del sistema */
+.dashboard-page #mensaje {
+    border-radius: 12px;
+    animation: aparecerTarjeta .5s ease;
+}
+
+/* Pie de página */
+.dashboard-page footer {
+    background: rgba(3, 18, 27, .9) !important;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+/* Accesibilidad: reducir movimiento si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+    body.dashboard-page,
+    body.dashboard-page::before,
+    body.dashboard-page::after,
+    .dashboard-page .card,
+    .dashboard-page #mensaje {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
+
+
+
+
+/* =====================================
+   TIPOGRAFÍA DEL PANEL CECYTO VIAL
+===================================== */
+
+/* Fuente general */
+body.dashboard-page {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+    color: #f1f5f9;
+}
+
+/* Título principal */
+.dashboard-page h1 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+/* Títulos de las tarjetas */
+.dashboard-page h4,
+.dashboard-page h5 {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+}
+
+/* Texto descriptivo */
+.dashboard-page p {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #d3e0e8;
+}
+
+/* Números de estadísticas */
+.dashboard-page .card h2 {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* Botones */
+.dashboard-page .btn {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    border-radius: 10px;
+    padding: 10px 18px;
+}
+
+/* Menú de navegación */
+.dashboard-page .navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.dashboard-page .nav-link {
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+/* Etiquetas y textos pequeños */
+.dashboard-page small,
+.dashboard-page .text-muted {
+    color: #c2d0da !important;
+    font-size: 0.88rem;
+}
+
+/* Mejor lectura en pantallas pequeñas */
+@media (max-width: 576px) {
+    .dashboard-page h1 {
+        font-size: 1.7rem;
+    }
+
+    .dashboard-page p {
+        font-size: 0.93rem;
+    }
+
+    .dashboard-page .btn {
+        font-size: 0.9rem;
+    }
+}
+
+
+
+
+
+/* LOGO CECYTO VIAL */
+.dashboard-page .navbar-brand img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    padding: 2px;
+    background-color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+.dashboard-page .navbar-brand img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.5);
+}
+
+
+
+
+
+
+
+
+
+/* LOGO DEL PANEL DE USUARIO */
+.dashboard-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    padding: 2px;
+    background: #ffffff;
+    margin-right: 10px;
+    box-shadow: 0 0 12px rgba(255,255,255,.25);
+    transition: transform .3s ease;
+}
+
+.dashboard-page .logo-cecyto:hover {
+    transform: scale(1.1);
+}
+
+
+
+
+/* ENCABEZADO DEL PANEL DE USUARIO */
+.user-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #082b35,
+        #075b50,
+        #087c68
+    );
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    animation: aparecerTarjeta .8s ease both;
+}
+
+.user-hero h1 {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+.user-hero p {
+    color: #e0f5ef !important;
+}
+
+.user-hero .btn-warning {
+    border: none;
+    font-weight: 700;
+    transition: transform .3s ease;
+}
+
+.user-hero .btn-warning:hover {
+    transform: translateY(-3px);
+}
+
+/* TARJETAS DE LOS MÓDULOS */
+.dashboard-page .card {
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.dashboard-page .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.3) !important;
+}
+
+.dashboard-page .module-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+/* TÍTULOS DE SECCIONES */
+.dashboard-page section h3,
+.dashboard-page #modulos {
+    color: #42e6ad !important;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   TARJETAS Y CONTENIDO DEL PANEL DE USUARIO
+========================================== */
+
+/* Tarjetas generales */
+.dashboard-page .card {
+    background: rgba(16, 45, 57, 0.92);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.20);
+    transition: transform .3s ease,
+                box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+.dashboard-page .card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(66, 230, 173, .65);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, .32);
+}
+
+/* Imágenes de las tarjetas principales */
+.dashboard-page .module-img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.dashboard-page .card:hover .module-img {
+    transform: scale(1.04);
+}
+
+/* Cuerpo de las tarjetas */
+.dashboard-page .card-body {
+    padding: 23px;
+}
+
+.dashboard-page .card-title,
+.dashboard-page .card-body h5 {
+    color: #42e6ad;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.dashboard-page .card-text,
+.dashboard-page .card-body p {
+    color: #d5e2e9;
+    font-size: .96rem;
+    line-height: 1.7;
+}
+
+/* Botones de las tarjetas */
+.dashboard-page .card .btn {
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 9px 18px;
+    transition: all .3s ease;
+}
+
+.dashboard-page .card .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   SECCIONES INFORMATIVAS
+========================================== */
+
+.dashboard-page section {
+    margin-top: 55px !important;
+    padding: 28px;
+    background: rgba(5, 28, 39, .48);
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+}
+
+.dashboard-page section > p {
+    color: #c8d8e0 !important;
+    margin-bottom: 22px;
+}
+
+/* Títulos de cada sección */
+.dashboard-page section h3 {
+    font-size: 1.55rem;
+    border-left: 5px solid #42e6ad;
+    padding-left: 14px;
+}
+
+/* Tarjetas del reglamento e infracciones */
+.dashboard-page section .card {
+    height: 100%;
+    border-left: 3px solid #42e6ad;
+}
+
+/* Información de los artículos */
+.dashboard-page section .card-body p {
+    margin-bottom: 12px;
+}
+
+/* Categorías educativas */
+.dashboard-page .tarjeta-educativa .badge {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: .78rem;
+    letter-spacing: .4px;
+}
+
+/* Imágenes educativas */
+.dashboard-page .imagen-educativa {
+    height: 210px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Contenido educativo desplegable */
+.dashboard-page .contenido-completo {
+    color: #e1edf2;
+    background: rgba(0, 0, 0, .16);
+    border-left: 3px solid #42e6ad;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+/* Botones de lectura */
+.dashboard-page .tarjeta-educativa .btn {
+    margin-top: 8px;
+}
+
+/* Mensajes de carga y avisos */
+.dashboard-page section .text-muted {
+    color: #c2d0da !important;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 768px) {
+    .dashboard-page section {
+        padding: 18px;
+        margin-top: 35px !important;
+    }
+
+    .dashboard-page .card-body {
+        padding: 18px;
+    }
+
+    .dashboard-page section h3 {
+        font-size: 1.3rem;
+    }
+}
+
+
+
+
+
+
+/* =====================================
+   DISEÑO DE LA PÁGINA DE HISTORIAL
+===================================== */
+
+.historial-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(8, 124, 104, .20), transparent 35%),
+        linear-gradient(135deg, #071f27, #0b3438, #102d35);
+    color: #f1f5f9;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Encabezado */
+.historial-page .navbar {
+    background: rgba(4, 25, 32, .92) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(66, 230, 173, .2);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+}
+
+/* Título principal */
+.historial-hero {
+    background: linear-gradient(120deg, #075b50, #087c68, #0b9b78);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 22px;
+    padding: 35px;
+    margin-top: 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+    animation: aparecerTarjeta .8s ease both;
+}
+
+.historial-hero h1 {
+    color: white;
+    font-weight: 800;
+}
+
+.historial-hero p {
+    color: #e0f5ef;
+}
+
+/* Tarjetas de resultados */
+.historial-page .card {
+    background: rgba(12, 48, 54, .95);
+    color: #f1f5f9;
+    border: 1px solid rgba(66, 230, 173, .2);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: aparecerTarjeta .6s ease both;
+}
+
+.historial-page .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .3);
+}
+
+.historial-page .card-title {
+    color: #42e6ad;
+    font-weight: 750;
+}
+
+.historial-page .card-text {
+    color: #d5e5e5;
+}
+
+/* Datos de cada intento */
+.historial-page .resultado-dato {
+    background: rgba(66, 230, 173, .08);
+    border: 1px solid rgba(66, 230, 173, .18);
+    border-radius: 12px;
+    padding: 13px;
+    margin-top: 10px;
+}
+
+/* Botones */
+.historial-page .btn-success {
+    background: #07966f;
+    border: none;
+    font-weight: 650;
+    border-radius: 10px;
+    transition: all .3s ease;
+}
+
+.historial-page .btn-success:hover {
+    background: #0bb889;
+    transform: translateY(-2px);
+}
+
+.historial-page .btn-outline-light {
+    border-radius: 10px;
+}
+
+/* Etiquetas de aprobado y no aprobado */
+.historial-page .badge {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: .85rem;
+}
+
+/* Mensajes de carga o historial vacío */
+.historial-page .mensaje-historial {
+    background: rgba(12, 48, 54, .85);
+    border: 1px dashed rgba(66, 230, 173, .4);
+    border-radius: 16px;
+    padding: 25px;
+    color: #d5e5e5;
+    text-align: center;
+}
+
+/* Animación */
+@keyframes aparecerTarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adaptación a celulares */
+@media (max-width: 768px) {
+    .historial-hero {
+        padding: 24px;
+        margin-top: 20px;
+    }
+
+    .historial-page .card {
+        margin-bottom: 15px;
+    }
+}
+
+
+
+
+
+.historial-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    padding: 2px;
+    background: #ffffff;
+    margin-right: 10px;
+    box-shadow: 0 0 12px rgba(255, 255, 255, .25);
+    transition: transform .3s ease;
+}
+
+.historial-page .logo-cecyto:hover {
+    transform: scale(1.1);
+}
+/* =====================================
+   TIPOGRAFÍA DE HISTORIAL
+===================================== */
+
+.historial-page {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    letter-spacing: .2px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos principales */
+.historial-page h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -.8px;
+    color: #ffffff;
+}
+
+.historial-page h2 {
+    font-size: 1.7rem;
+    font-weight: 750;
+    color: #42e6ad;
+}
+
+.historial-page h3,
+.historial-page h4,
+.historial-page h5 {
+    font-weight: 700;
+    letter-spacing: -.3px;
+}
+
+/* Texto de las tarjetas */
+.historial-page .card-title {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+.historial-page .card-text,
+.historial-page p {
+    font-size: .98rem;
+    line-height: 1.7;
+}
+
+/* Datos y puntuaciones */
+.historial-page strong {
+    color: #42e6ad;
+    font-weight: 750;
+}
+
+.historial-page .badge {
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+/* Barra de navegación */
+.historial-page .navbar-brand {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.historial-page .nav-link,
+.historial-page .btn {
+    font-weight: 650;
+    letter-spacing: .2px;
+}
+
+/* Información secundaria */
+.historial-page small,
+.historial-page .text-muted {
+    color: #b8cece !important;
+    font-size: .88rem;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 576px) {
+    .historial-page h1 {
+        font-size: 1.8rem;
+    }
+
+    .historial-page .card-title {
+        font-size: 1.1rem;
+    }
+
+    .historial-page .card-text,
+    .historial-page p {
+        font-size: .93rem;
+    }
+}
+
+
+/* =====================================
+   LOGIN - CECYTO VIAL
+===================================== */
+
+.auth-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(8, 124, 104, .22), transparent 35%),
+        linear-gradient(135deg, #071f27, #0b3438, #102d35);
+    color: #f1f5f9;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.auth-navbar {
+    background: rgba(4, 25, 32, .92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(66, 230, 173, .2);
+    padding: 12px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+}
+
+.auth-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid white;
+    padding: 2px;
+    background: white;
+    margin-right: 10px;
+    transition: transform .3s ease;
+}
+
+.auth-page .logo-cecyto:hover {
+    transform: scale(1.1);
+}
+
+.auth-back {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all .3s ease;
+}
+
+.auth-back:hover {
+    transform: translateY(-2px);
+}
+
+/* CONTENEDOR */
+
+.auth-container {
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+/* INFORMACIÓN */
+
+.auth-label {
+    display: inline-block;
+    color: #42e6ad;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.auth-information h1 {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    line-height: 1.12;
+    font-weight: 850;
+    color: white;
+    letter-spacing: -1.5px;
+}
+
+.auth-information h1 span {
+    color: #42e6ad;
+}
+
+.auth-description {
+    color: #c4d9d9;
+    font-size: 1.08rem;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+.auth-image-container {
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid rgba(66, 230, 173, .25);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
+}
+
+.auth-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.auth-image-container:hover .auth-image {
+    transform: scale(1.05);
+}
+
+.auth-message {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+    padding: 16px;
+    background: rgba(66, 230, 173, .08);
+    border: 1px solid rgba(66, 230, 173, .2);
+    border-radius: 14px;
+}
+
+.auth-message-icon {
+    font-size: 30px;
+}
+
+.auth-message strong {
+    color: #42e6ad;
+    font-size: 1rem;
+}
+
+.auth-message p {
+    color: #d5e5e5;
+    margin: 3px 0 0;
+    font-size: .9rem;
+}
+
+/* TARJETA DEL FORMULARIO */
+
+.auth-card {
+    background: rgba(12, 48, 54, .96);
+    border: 1px solid rgba(66, 230, 173, .2);
+    border-radius: 24px;
+    padding: 38px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .3);
+    animation: authAppear .8s ease both;
+}
+
+.auth-card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 17px;
+    background: rgba(66, 230, 173, .12);
+    border: 1px solid rgba(66, 230, 173, .3);
+    border-radius: 20px;
+    font-size: 30px;
+}
+
+.auth-card-header h2 {
+    color: white;
+    font-weight: 800;
+    font-size: 2rem;
+}
+
+.auth-card-header p {
+    color: #b8cece;
+    font-size: .95rem;
+}
+
+/* CAMPOS */
+
+.auth-card .form-label {
+    color: #e3f3ef;
+    font-weight: 650;
+    margin-bottom: 9px;
+}
+
+.auth-input {
+    background: #102f36;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: .98rem;
+    transition: all .3s ease;
+}
+
+.auth-input::placeholder {
+    color: #8fa9a9;
+}
+
+.auth-input:focus {
+    background: #153a40;
+    color: white;
+    border-color: #42e6ad;
+    box-shadow: 0 0 0 .22rem rgba(66, 230, 173, .13);
+}
+
+/* BOTÓN */
+
+.auth-button {
+    background: linear-gradient(110deg, #087c68, #0ba77c);
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-weight: 750;
+    letter-spacing: .3px;
+    transition: all .3s ease;
+}
+
+.auth-button:hover {
+    background: linear-gradient(110deg, #099b7b, #12bd8b);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(8, 166, 124, .25);
+}
+
+.auth-button:disabled {
+    opacity: .7;
+    transform: none;
+}
+
+/* REGISTRO */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 27px 0 20px;
+    color: #a9c1c1;
+    font-size: .85rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, .15);
+}
+
+.auth-register {
+    color: #d5e5e5;
+    text-align: center;
+    font-size: .95rem;
+}
+
+.auth-register a {
+    color: #42e6ad;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.auth-register a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.auth-footer {
+    text-align: center;
+    color: #91aaaa;
+    font-size: .76rem;
+    margin-top: 25px;
+}
+
+/* ANIMACIÓN */
+
+@keyframes authAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .auth-container {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+
+    .auth-information {
+        text-align: center;
+    }
+
+    .auth-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .auth-image {
+        height: 210px;
+    }
+
+    .auth-card {
+        padding: 27px 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    .auth-page .logo-cecyto {
+        width: 40px;
+        height: 40px;
+    }
+
+    .auth-back {
+        font-size: .8rem;
+        padding: 7px 9px;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+   PÁGINA PRINCIPAL - INDEX
+===================================== */
+
+.inicio-page {
+    background: #f0f6f4;
+    color: #173b3a;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* NAVEGACIÓN */
+
+.inicio-navbar {
+    background: #082b35 !important;
+    padding: 12px 0;
+    border-bottom: 2px solid #087c68;
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+.inicio-page .navbar-brand {
+    font-size: 1.25rem;
+    letter-spacing: .3px;
+}
+
+.logo-inicio {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    background: white;
+    padding: 3px;
+    border-radius: 50%;
+    margin-right: 12px;
+    border: 2px solid #42e6ad;
+    transition: transform .3s ease;
+}
+
+.logo-inicio:hover {
+    transform: rotate(8deg) scale(1.08);
+}
+
+.inicio-login {
+    font-weight: 750;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: all .3s ease;
+}
+
+.inicio-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(255,193,7,.25);
+}
+
+/* PORTADA */
+
+.inicio-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 490px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg,
+        rgba(4,29,35,.94),
+        rgba(5,65,58,.78)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600")
+        center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 750px;
+    padding: 75px 0;
+    animation: inicioAparecer .9s ease both;
+}
+
+.hero-etiqueta {
+    display: inline-block;
+    color: #42e6ad;
+    font-weight: 800;
+    font-size: .85rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.inicio-hero h1 {
+    color: white;
+    font-size: clamp(2.5rem, 6vw, 4.3rem);
+    font-weight: 850;
+    line-height: 1.12;
+    letter-spacing: -1px;
+}
+
+.inicio-hero h1 span {
+    color: #42e6ad;
+    display: block;
+}
+
+.inicio-hero p {
+    color: #e0eeee;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin: 22px 0 30px;
+    max-width: 600px;
+}
+
+.hero-button {
+    padding: 13px 28px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: none;
+    transition: all .3s ease;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(255,193,7,.25);
+}
+
+/* TÍTULO DE LA SECCIÓN */
+
+.inicio-titulo span {
+    color: #07876c;
+    font-weight: 800;
+    font-size: .82rem;
+    letter-spacing: 2px;
+}
+
+.inicio-titulo h2 {
+    color: #103d39;
+    font-size: 2.3rem;
+    font-weight: 850;
+    margin-top: 10px;
+}
+
+.inicio-titulo p {
+    color: #607775;
+    font-size: 1.05rem;
+}
+
+/* TARJETAS */
+
+.inicio-card {
+    overflow: hidden;
+    border: 1px solid #dce9e4;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 8px 22px rgba(8,43,53,.09);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.inicio-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 17px 35px rgba(8,43,53,.17);
+}
+
+.inicio-card-img {
+    height: 220px;
+    overflow: hidden;
+    background: #dce9e4;
+}
+
+.inicio-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.inicio-card:hover .inicio-card-img img {
+    transform: scale(1.08);
+}
+
+.inicio-card .card-body {
+    padding: 25px 23px 30px;
+}
+
+.inicio-card-numero {
+    display: inline-block;
+    color: #07876c;
+    background: #e3f7ee;
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-size: .8rem;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.inicio-card h4 {
+    color: #103d39;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.inicio-card p {
+    color: #647876;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* SECCIÓN FINAL */
+
+.inicio-final {
+    margin-top: 65px;
+    margin-bottom: 20px;
+    padding: 45px 25px;
+    background: linear-gradient(120deg, #082f38, #087c68);
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(8,43,53,.15);
+}
+
+.inicio-final h2 {
+    color: white;
+    font-weight: 850;
+    font-size: 2rem;
+}
+
+.inicio-final p {
+    color: #d5efea;
+    margin: 15px 0 25px;
+    line-height: 1.7;
+}
+
+.inicio-final .btn {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 25px;
+    font-weight: 750;
+    transition: all .3s ease;
+}
+
+.inicio-final .btn:hover {
+    transform: translateY(-3px);
+}
+
+/* PIE DE PÁGINA */
+
+.inicio-footer {
+    background: #071f27;
+    color: #d5e5e5;
+    padding: 35px 15px;
+    border-top: 3px solid #087c68;
+}
+
+.inicio-footer h5 {
+    color: #42e6ad;
+    font-weight: 850;
+    font-size: 1.3rem;
+}
+
+.inicio-footer p {
+    margin-bottom: 7px;
+}
+
+.inicio-footer small {
+    display: block;
+    color: #91aaaa;
+    margin-top: 18px;
+}
+
+/* ANIMACIÓN */
+
+@keyframes inicioAparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .inicio-hero {
+        min-height: 420px;
+    }
+
+    .hero-content {
+        padding: 55px 15px;
+        text-align: center;
+    }
+
+    .inicio-hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .inicio-titulo h2 {
+        font-size: 1.8rem;
+    }
+
+    .inicio-final h2 {
+        font-size: 1.55rem;
+    }
+
+    .inicio-card-img {
+        height: 200px;
+    }
+}
+
+
+
+
+
+
+/* =========================================
+   ADMINISTRACIÓN DE CONTENIDOS EDUCATIVOS
+========================================= */
+
+.contenidos-admin-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(8,124,104,.20), transparent 35%),
+        linear-gradient(135deg, #071f27, #0b3438, #102d35);
+    color: #eaf5f2;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.contenidos-admin-page .contenidos-navbar {
+    background: rgba(4,25,32,.95);
+    border-bottom: 1px solid rgba(66,230,173,.25);
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+    padding: 12px 0;
+}
+
+.contenidos-admin-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid white;
+    padding: 2px;
+    margin-right: 10px;
+    transition: transform .3s ease;
+}
+
+.contenidos-admin-page .logo-cecyto:hover {
+    transform: scale(1.1);
+}
+
+.contenidos-admin-page .navbar-brand {
+    font-size: 1.1rem;
+    letter-spacing: .3px;
+}
+
+/* ENCABEZADO */
+
+.contenidos-admin-page .encabezado {
+    background: linear-gradient(120deg, #075b50, #087c68, #0b9b78);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    animation: contenidosAparecer .7s ease both;
+}
+
+.contenidos-admin-page .encabezado h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 850;
+    letter-spacing: -.5px;
+}
+
+.contenidos-admin-page .encabezado p {
+    color: #e0f5ef;
+    font-size: 1rem;
+}
+
+/* TARJETA DEL FORMULARIO */
+
+.contenidos-admin-page .card {
+    background: rgba(12,48,54,.97);
+    color: #f1f5f9;
+    border: 1px solid rgba(66,230,173,.2);
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.25) !important;
+    animation: contenidosAparecer .8s ease both;
+}
+
+.contenidos-admin-page #tituloFormulario {
+    color: #42e6ad;
+    font-size: 1.4rem;
+    font-weight: 800;
+    border-bottom: 1px solid rgba(66,230,173,.2);
+    padding-bottom: 15px;
+}
+
+/* ETIQUETAS */
+
+.contenidos-admin-page .form-label,
+.contenidos-admin-page .form-check-label {
+    color: #e0eeee;
+    font-weight: 650;
+}
+
+/* CAMPOS */
+
+.contenidos-admin-page .form-control,
+.contenidos-admin-page .form-select {
+    background-color: #102f36;
+    color: white;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 10px;
+    padding: 11px 13px;
+    transition: all .3s ease;
+}
+
+.contenidos-admin-page .form-control::placeholder {
+    color: #8fa9a9;
+}
+
+.contenidos-admin-page .form-control:focus,
+.contenidos-admin-page .form-select:focus {
+    background-color: #153a40;
+    color: white;
+    border-color: #42e6ad;
+    box-shadow: 0 0 0 .2rem rgba(66,230,173,.12);
+}
+
+.contenidos-admin-page .form-select option {
+    background: #102f36;
+    color: white;
+}
+
+.contenidos-admin-page textarea.form-control {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.contenidos-admin-page .form-check-input {
+    background-color: #102f36;
+    border-color: #42e6ad;
+}
+
+.contenidos-admin-page .form-check-input:checked {
+    background-color: #07966f;
+    border-color: #07966f;
+}
+
+/* BOTONES */
+
+.contenidos-admin-page .btn {
+    border-radius: 10px;
+    font-weight: 650;
+    transition: all .3s ease;
+}
+
+.contenidos-admin-page .btn-primary,
+.contenidos-admin-page #btnGuardar {
+    background: linear-gradient(110deg, #087c68, #0ba77c);
+    border: none;
+    color: white;
+}
+
+.contenidos-admin-page .btn-primary:hover,
+.contenidos-admin-page #btnGuardar:hover {
+    background: linear-gradient(110deg, #099b7b, #12bd8b);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(8,166,124,.2);
+}
+
+.contenidos-admin-page .btn-warning {
+    background: #e9a923;
+    border: none;
+    color: #172b2a;
+}
+
+.contenidos-admin-page .btn-warning:hover {
+    background: #ffc344;
+    transform: translateY(-2px);
+}
+
+.contenidos-admin-page .btn-danger:hover {
+    transform: translateY(-2px);
+}
+
+.contenidos-admin-page .btn-secondary {
+    background: #526b70;
+    border: none;
+}
+
+.contenidos-admin-page .btn-outline-primary {
+    color: #42e6ad;
+    border-color: #42e6ad;
+}
+
+.contenidos-admin-page .btn-outline-primary:hover {
+    background: #087c68;
+    color: white;
+}
+
+/* TABLA */
+
+.contenidos-admin-page .tabla-contenidos {
+    background: rgba(12,48,54,.97);
+    border: 1px solid rgba(66,230,173,.2);
+    border-radius: 20px;
+    padding: 23px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    animation: contenidosAparecer .9s ease both;
+}
+
+.contenidos-admin-page .tabla-contenidos h4 {
+    color: #42e6ad;
+    font-weight: 800;
+    font-size: 1.35rem;
+}
+
+.contenidos-admin-page .table {
+    color: #eaf5f2;
+    margin-bottom: 0;
+    border-color: rgba(255,255,255,.10);
+}
+
+.contenidos-admin-page .table thead th {
+    background: #075b50;
+    color: white;
+    font-weight: 750;
+    padding: 14px 12px;
+    white-space: nowrap;
+    border-color: rgba(255,255,255,.1);
+}
+
+.contenidos-admin-page .table tbody td {
+    background: #123b40;
+    color: #eaf5f2;
+    padding: 13px 12px;
+    vertical-align: middle;
+}
+
+.contenidos-admin-page .table-striped tbody tr:nth-of-type(odd) td {
+    background: #16464a;
+}
+
+.contenidos-admin-page .table-hover tbody tr:hover td {
+    background: #1b5553;
+    color: white;
+}
+
+.contenidos-admin-page .table .btn {
+    margin-bottom: 3px;
+}
+
+.contenidos-admin-page .table-responsive {
+    border-radius: 10px;
+}
+
+/* MENSAJES */
+
+.contenidos-admin-page #mensaje .alert {
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.contenidos-admin-page .text-danger {
+    color: #ff9292 !important;
+}
+
+/* BOTÓN VOLVER */
+
+.contenidos-admin-page main > .mt-4 {
+    padding-bottom: 25px;
+}
+
+/* ANIMACIÓN */
+
+@keyframes contenidosAparecer {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .contenidos-admin-page .encabezado {
+        padding: 23px;
+    }
+
+    .contenidos-admin-page .tabla-contenidos {
+        padding: 15px;
+    }
+
+    .contenidos-admin-page .navbar-brand {
+        font-size: .9rem;
+    }
+
+    .contenidos-admin-page .logo-cecyto {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+
+
+
+
+
+/* =====================================
+   ADMINISTRACIÓN DE INCIDENTES VIALES
+===================================== */
+
+.incidentes-admin-page {
+    min-height: 100vh;
+    color: #eaf7f4;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(0, 190, 150, .16), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0, 130, 160, .15), transparent 30%),
+        linear-gradient(135deg, #061c25, #082f38, #064b45);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Barra de navegación */
+
+.incidentes-navbar {
+    background: rgba(3, 20, 28, .92);
+    border-bottom: 1px solid rgba(66, 230, 173, .25);
+    padding: 13px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .25);
+}
+
+.incidentes-admin-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #42e6ad;
+    padding: 2px;
+    background: white;
+    margin-right: 10px;
+}
+
+.incidentes-navbar .navbar-brand {
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.btn-regresar {
+    color: #ffffff;
+    background: rgba(66, 230, 173, .12);
+    border: 1px solid #42e6ad;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.btn-regresar:hover {
+    background: #42e6ad;
+    color: #062b32;
+    transform: translateY(-2px);
+}
+
+/* Encabezado */
+
+.incidentes-encabezado {
+    padding: 25px 15px 35px;
+    animation: aparecerIncidentes .8s ease;
+}
+
+.etiqueta-seccion {
+    display: inline-block;
+    color: #42e6ad;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.incidentes-encabezado h2 {
+    color: #ffffff;
+    font-weight: 900;
+    font-size: clamp(25px, 4vw, 36px);
+}
+
+.incidentes-encabezado p {
+    color: #b8d9d2;
+    font-size: 16px;
+}
+
+/* Tarjeta del formulario */
+
+.incidentes-card {
+    background: rgba(9, 44, 53, .92);
+    border: 1px solid rgba(66, 230, 173, .25);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+    animation: aparecerIncidentes .8s ease;
+}
+
+.incidentes-card-header {
+    background: linear-gradient(100deg, #087c68, #075b70);
+    color: white;
+    padding: 18px 22px;
+    font-size: 17px;
+    font-weight: 800;
+    border: none;
+}
+
+.incidentes-card .card-body {
+    padding: 28px;
+}
+
+/* Etiquetas y campos */
+
+.incidentes-admin-page .form-label {
+    color: #d5f3eb;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.incidentes-admin-page .form-control {
+    background: #102f39;
+    border: 1px solid rgba(66, 230, 173, .25);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 11px 13px;
+    transition: .3s;
+}
+
+.incidentes-admin-page .form-control:focus {
+    background: #123944;
+    border-color: #42e6ad;
+    box-shadow: 0 0 0 3px rgba(66, 230, 173, .15);
+    color: #ffffff;
+}
+
+.incidentes-admin-page .form-control::placeholder {
+    color: #9bbab5;
+}
+
+.incidentes-admin-page input[type="date"] {
+    color-scheme: dark;
+}
+
+/* Botones */
+
+.incidentes-admin-page .btn-success {
+    background: linear-gradient(100deg, #0a9b72, #18bd89);
+    border: none;
+    border-radius: 9px;
+    padding: 10px 20px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.incidentes-admin-page .btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(24, 189, 137, .25);
+}
+
+.incidentes-admin-page .btn-secondary {
+    border-radius: 9px;
+    padding: 10px 18px;
+    font-weight: 700;
+}
+
+/* Mensajes */
+
+.incidentes-admin-page #mensaje,
+.incidentes-admin-page #mensajeFormulario {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Tabla */
+
+.titulo-tabla {
+    color: #42e6ad;
+    font-weight: 900;
+    margin: 35px 0 18px;
+    padding-left: 13px;
+    border-left: 5px solid #42e6ad;
+}
+
+.tabla-contenedor {
+    background: rgba(9, 44, 53, .95);
+    border: 1px solid rgba(66, 230, 173, .25);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+.tabla-incidentes {
+    margin-bottom: 0;
+    color: #eaf7f4;
+    vertical-align: middle;
+    min-width: 950px;
+}
+
+.tabla-incidentes thead th {
+    background: #087c68;
+    color: #ffffff;
+    padding: 15px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    border-color: rgba(255, 255, 255, .12);
+}
+
+.tabla-incidentes tbody td {
+    background: #10333d;
+    color: #d9eee9;
+    border-color: rgba(255, 255, 255, .10);
+    padding: 13px 12px;
+    font-size: 13px;
+}
+
+.tabla-incidentes tbody tr:hover td {
+    background: #174650;
+}
+
+/* Botones de acciones de la tabla */
+
+.tabla-incidentes .btn {
+    border-radius: 7px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.tabla-incidentes .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Animación */
+
+@keyframes aparecerIncidentes {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 768px) {
+    .incidentes-card .card-body {
+        padding: 18px;
+    }
+
+    .incidentes-encabezado {
+        padding-top: 20px;
+    }
+
+    .incidentes-navbar .navbar-brand {
+        font-size: 14px;
+    }
+
+    .incidentes-admin-page .logo-cecyto {
+        width: 38px;
+        height: 38px;
+    }
+
+    .btn-regresar {
+        font-size: 12px;
+    }
+}
+
+
+
+
+
+
+/* =====================================
+   ADMINISTRACIÓN DE USUARIOS
+===================================== */
+
+.usuarios-admin-page {
+    min-height: 100vh;
+    color: #eaf7f4;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(0, 190, 150, .16), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0, 130, 160, .15), transparent 30%),
+        linear-gradient(135deg, #061c25, #082f38, #064b45);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Navegación */
+
+.usuarios-navbar {
+    background: rgba(3, 20, 28, .94);
+    border-bottom: 1px solid rgba(66, 230, 173, .25);
+    padding: 13px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .25);
+}
+
+.usuarios-navbar .navbar-brand {
+    color: #fff;
+    font-weight: 800;
+}
+
+.usuarios-admin-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #42e6ad;
+    padding: 2px;
+    background: #fff;
+    margin-right: 10px;
+}
+
+.usuarios-admin-page .btn-regresar {
+    color: #fff;
+    background: rgba(66, 230, 173, .12);
+    border: 1px solid #42e6ad;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.usuarios-admin-page .btn-regresar:hover {
+    color: #062b32;
+    background: #42e6ad;
+    transform: translateY(-2px);
+}
+
+/* Encabezado */
+
+.usuarios-encabezado {
+    padding: 25px 15px 35px;
+    animation: aparecerUsuarios .8s ease;
+}
+
+.usuarios-etiqueta {
+    display: inline-block;
+    color: #42e6ad;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.usuarios-encabezado h2 {
+    color: #fff;
+    font-weight: 900;
+    font-size: clamp(26px, 4vw, 36px);
+}
+
+.usuarios-encabezado p {
+    color: #b8d9d2;
+    font-size: 16px;
+}
+
+/* Tarjeta principal */
+
+.usuarios-card {
+    background: rgba(9, 44, 53, .94);
+    border: 1px solid rgba(66, 230, 173, .25);
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+    animation: aparecerUsuarios .9s ease;
+}
+
+.usuarios-card .card-body {
+    padding: 28px;
+}
+
+/* Buscador */
+
+.buscador-usuarios {
+    min-height: 48px;
+    padding: 12px 16px;
+    color: #fff;
+    background: #102f39;
+    border: 1px solid rgba(66, 230, 173, .35);
+    border-radius: 11px;
+    transition: .3s;
+}
+
+.buscador-usuarios::placeholder {
+    color: #a6c3bd;
+}
+
+.buscador-usuarios:focus {
+    color: #fff;
+    background: #123944;
+    border-color: #42e6ad;
+    box-shadow: 0 0 0 3px rgba(66, 230, 173, .15);
+}
+
+/* Mensajes */
+
+.usuarios-admin-page #mensaje {
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+/* Tabla */
+
+.usuarios-tabla-contenedor {
+    border-radius: 13px;
+    overflow-x: auto;
+    border: 1px solid rgba(66, 230, 173, .2);
+}
+
+.tabla-usuarios {
+    margin-bottom: 0;
+    color: #eaf7f4;
+    vertical-align: middle;
+    min-width: 600px;
+}
+
+.tabla-usuarios thead th {
+    background: #087c68;
+    color: #fff;
+    padding: 16px;
+    border-color: rgba(255, 255, 255, .12);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.tabla-usuarios tbody td {
+    background: #10333d;
+    color: #d9eee9;
+    padding: 15px 16px;
+    border-color: rgba(255, 255, 255, .10);
+}
+
+.tabla-usuarios tbody tr:hover td {
+    background: #174650;
+}
+
+/* Etiquetas de roles */
+
+.tabla-usuarios tbody td:nth-child(3) {
+    color: #42e6ad;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+/* Animación */
+
+@keyframes aparecerUsuarios {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 768px) {
+    .usuarios-card .card-body {
+        padding: 17px;
+    }
+
+    .usuarios-navbar .navbar-brand {
+        font-size: 14px;
+    }
+
+    .usuarios-admin-page .logo-cecyto {
+        width: 38px;
+        height: 38px;
+    }
+
+    .usuarios-admin-page .btn-regresar {
+        font-size: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+/* =====================================
+   PANEL PRINCIPAL ADMINISTRADOR
+===================================== */
+
+.dashboard-page {
+    min-height: 100vh;
+    color: #eaf7f4;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(0,190,150,.13), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0,130,160,.15), transparent 30%),
+        linear-gradient(135deg, #061c25, #082f38, #064b45);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.admin-navbar {
+    background: rgba(3,20,28,.96);
+    border-bottom: 1px solid rgba(66,230,173,.25);
+    padding: 12px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+.logo-admin {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #42e6ad;
+    padding: 2px;
+    background: white;
+    margin-right: 10px;
+    transition: transform .3s;
+}
+
+.logo-admin:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.btn-cerrar-admin {
+    background: linear-gradient(100deg,#e5a72c,#ffcc52);
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    padding: 10px 17px;
+    color: #26313a;
+    transition: .3s;
+}
+
+.btn-cerrar-admin:hover {
+    transform: translateY(-3px);
+    background: #ffdb76;
+}
+
+/* ENCABEZADO */
+
+.admin-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 38px;
+    border-radius: 22px;
+    background: linear-gradient(115deg,#075b50,#087c68,#075b70);
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+    animation: entradaAdmin .8s ease;
+}
+
+.admin-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.admin-etiqueta {
+    color: #8affd4;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.admin-hero h1 {
+    color: white;
+    font-size: clamp(27px,4vw,40px);
+    font-weight: 900;
+    margin: 12px 0;
+}
+
+.admin-hero h4 {
+    color: #d9fff2;
+    font-size: 20px;
+}
+
+.admin-hero p {
+    color: #d4f0e8;
+    margin: 14px 0 0;
+    line-height: 1.7;
+}
+
+.admin-hero-icon {
+    font-size: 105px;
+    color: rgba(255,255,255,.16);
+    padding-right: 25px;
+}
+
+/* TÍTULOS */
+
+.dashboard-page main > h4 {
+    color: #42e6ad;
+    font-weight: 900;
+    margin-top: 15px;
+}
+
+/* ESTADÍSTICAS */
+
+.estadistica-card {
+    background: rgba(9,44,53,.94);
+    border: 1px solid rgba(66,230,173,.23);
+    border-radius: 17px;
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(0,0,0,.20);
+    transition: transform .3s, box-shadow .3s;
+    animation: entradaAdmin .7s ease both;
+}
+
+.estadistica-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.3);
+}
+
+.estadistica-card .card-body {
+    position: relative;
+    padding: 24px;
+}
+
+.estadistica-icon {
+    font-size: 30px;
+    color: #42e6ad;
+    margin-bottom: 12px;
+}
+
+.estadistica-card h5 {
+    color: #d9eee9;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.estadistica-card h2 {
+    color: #42e6ad;
+    font-weight: 900;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.estadistica-card p {
+    color: #a9c9c2 !important;
+    margin-bottom: 0;
+}
+
+/* TARJETAS DE MÓDULOS */
+
+.modulo-admin-card {
+    background: linear-gradient(145deg,#103943,#092b35);
+    border: 1px solid rgba(66,230,173,.23);
+    border-radius: 18px;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,.22);
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+    animation: entradaAdmin .8s ease both;
+}
+
+.modulo-admin-card:hover {
+    transform: translateY(-8px);
+    border-color: #42e6ad;
+    box-shadow: 0 16px 32px rgba(0,0,0,.32);
+}
+
+.modulo-admin-card .card-body {
+    padding: 25px;
+}
+
+.modulo-icon {
+    width: 57px;
+    height: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(66,230,173,.12);
+    border: 1px solid rgba(66,230,173,.3);
+    border-radius: 15px;
+    color: #42e6ad;
+    font-size: 27px;
+    margin-bottom: 18px;
+    transition: .3s;
+}
+
+.modulo-admin-card:hover .modulo-icon {
+    background: #42e6ad;
+    color: #07332f;
+    transform: rotate(-5deg) scale(1.08);
+}
+
+.modulo-admin-card h5 {
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.modulo-admin-card p {
+    color: #b9d5cf;
+    min-height: 48px;
+    line-height: 1.5;
+}
+
+.btn-modulo {
+    background: linear-gradient(100deg,#0a9b72,#18bd89);
+    color: white;
+    font-weight: 800;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 17px;
+    transition: .3s;
+}
+
+.btn-modulo:hover {
+    background: #42e6ad;
+    color: #07332f;
+    transform: translateX(4px);
+}
+
+/* MENSAJES */
+
+.dashboard-page #mensaje {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+.dashboard-page footer {
+    background: #03141c !important;
+    border-top: 1px solid rgba(66,230,173,.2);
+    color: #b9d5cf !important;
+}
+
+/* ANIMACIÓN */
+
+@keyframes entradaAdmin {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MÓVILES */
+
+@media (max-width:768px) {
+    .admin-hero {
+        padding: 25px;
+    }
+
+    .admin-hero-icon {
+        display: none;
+    }
+
+    .admin-hero h1 {
+        font-size: 27px;
+    }
+
+    .logo-admin {
+        width: 40px;
+        height: 40px;
+    }
+
+    .admin-navbar .navbar-brand {
+        font-size: 14px;
+    }
+
+    .btn-cerrar-admin {
+        font-size: 12px;
+        padding: 8px 11px;
+    }
+
+    .estadistica-card .card-body,
+    .modulo-admin-card .card-body {
+        padding: 20px;
+    }
+}
+
+
+
+
+
+
+
+/* =====================================
+   PANEL PRINCIPAL DE USUARIO
+===================================== */
+
+.usuario-page {
+    min-height: 100vh;
+    color: #eaf7f4;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(0,190,150,.14), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0,130,160,.15), transparent 30%),
+        linear-gradient(135deg,#061c25,#082f38,#064b45);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.usuario-navbar {
+    background: rgba(3,20,28,.96);
+    border-bottom: 1px solid rgba(66,230,173,.25);
+    padding: 12px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+.usuario-navbar .navbar-brand {
+    color: white;
+    font-weight: 800;
+}
+
+.usuario-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #42e6ad;
+    padding: 2px;
+    background: white;
+    margin-right: 10px;
+    transition: transform .3s ease;
+}
+
+.usuario-page .logo-cecyto:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.btn-cerrar-usuario {
+    background: linear-gradient(100deg,#e5a72c,#ffcc52);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 17px;
+    color: #26313a;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn-cerrar-usuario:hover {
+    background: #ffdb76;
+    transform: translateY(-3px);
+}
+
+/* BIENVENIDA */
+
+.user-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 42px;
+    background: linear-gradient(115deg,#075b50,#087c68,#075b70);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+    animation: entradaUsuario .8s ease;
+}
+
+.user-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.usuario-etiqueta {
+    color: #8affd4;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.user-hero h1 {
+    color: white !important;
+    font-size: clamp(27px,4vw,40px);
+    font-weight: 900;
+    margin: 13px 0;
+}
+
+.user-hero p {
+    color: #d4f0e8 !important;
+    font-size: 17px;
+    max-width: 650px;
+}
+
+.user-hero-icon {
+    color: rgba(255,255,255,.17);
+    font-size: 110px;
+    padding-right: 25px;
+}
+
+.btn-explorar {
+    background: linear-gradient(100deg,#e5a72c,#ffcc52);
+    border: none;
+    color: #26313a;
+    border-radius: 10px;
+    font-weight: 800;
+    padding: 12px 22px;
+    transition: .3s;
+}
+
+.btn-explorar:hover {
+    background: #ffdf83;
+    color: #26313a;
+    transform: translateY(-3px);
+}
+
+/* TÍTULOS */
+
+.usuario-page #modulos {
+    color: #42e6ad !important;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+/* TARJETAS DE MÓDULOS */
+
+.usuario-modulo-card {
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(145deg,#103943,#092b35);
+    color: white;
+    border: 1px solid rgba(66,230,173,.23);
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.22);
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+    animation: entradaUsuario .8s ease both;
+}
+
+.usuario-modulo-card:hover {
+    transform: translateY(-8px);
+    border-color: #42e6ad;
+    box-shadow: 0 16px 32px rgba(0,0,0,.32);
+}
+
+.usuario-page .module-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.usuario-modulo-card:hover .module-img {
+    transform: scale(1.06);
+}
+
+.usuario-modulo-card .card-body {
+    padding: 23px;
+}
+
+.usuario-modulo-card .card-title {
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.usuario-modulo-card .card-text {
+    color: #bdd8d1;
+    line-height: 1.6;
+}
+
+.usuario-modulo-icon {
+    color: #42e6ad;
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.usuario-page .btn-success {
+    background: linear-gradient(100deg,#0a9b72,#18bd89);
+    border: none;
+    color: white;
+    border-radius: 9px;
+    padding: 10px 17px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.usuario-page .btn-success:hover {
+    background: #42e6ad;
+    color: #07332f;
+    transform: translateY(-3px);
+}
+
+/* SECCIONES DE INFORMACIÓN */
+
+.usuario-page main > section {
+    margin-top: 55px !important;
+    padding: 28px;
+    background: rgba(9,44,53,.72);
+    border: 1px solid rgba(66,230,173,.20);
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.18);
+    animation: entradaUsuario .8s ease;
+}
+
+.titulo-seccion-usuario {
+    color: #42e6ad;
+    font-weight: 900;
+    font-size: 25px;
+    border-left: 5px solid #42e6ad;
+    padding-left: 13px;
+    margin-bottom: 18px;
+}
+
+.usuario-page main > section > p {
+    color: #bdd8d1 !important;
+}
+
+/* TARJETAS CARGADAS DESDE SUPABASE */
+
+.usuario-page main > section .card {
+    height: 100%;
+    color: #eaf7f4;
+    background: linear-gradient(145deg,#103943,#092b35);
+    border: 1px solid rgba(66,230,173,.22);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    transition: transform .3s, border-color .3s;
+}
+
+.usuario-page main > section .card:hover {
+    transform: translateY(-5px);
+    border-color: #42e6ad;
+}
+
+.usuario-page main > section .card-body {
+    padding: 22px;
+}
+
+.usuario-page main > section .card h5 {
+    color: #42e6ad !important;
+    font-weight: 800;
+}
+
+.usuario-page main > section .card p {
+    color: #d1e6e0;
+    line-height: 1.65;
+}
+
+.usuario-page .contenido-completo {
+    color: #eaf7f4;
+    background: rgba(66,230,173,.08);
+    border-left: 3px solid #42e6ad;
+    border-radius: 8px;
+    padding: 14px;
+    line-height: 1.7;
+}
+
+.usuario-page .imagen-educativa {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.usuario-page .tarjeta-educativa {
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.usuario-page .badge.bg-success {
+    background: #087c68 !important;
+    color: #ffffff;
+    padding: 8px 12px;
+}
+
+/* MENSAJES */
+
+.usuario-page #mensaje {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+.usuario-page footer {
+    background: #03141c !important;
+    border-top: 1px solid rgba(66,230,173,.2);
+    color: #b9d5cf !important;
+    margin-top: 55px;
+}
+
+/* ANIMACIÓN */
+
+@keyframes entradaUsuario {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width:768px) {
+    .user-hero {
+        padding: 25px;
+    }
+
+    .user-hero-icon {
+        display: none;
+    }
+
+    .user-hero h1 {
+        font-size: 27px;
+    }
+
+    .usuario-page .logo-cecyto {
+        width: 40px;
+        height: 40px;
+    }
+
+    .usuario-navbar .navbar-brand {
+        font-size: 15px;
+    }
+
+    .btn-cerrar-usuario {
+        font-size: 12px;
+        padding: 8px 11px;
+    }
+
+    .usuario-page main > section {
+        padding: 18px;
+    }
+
+    .titulo-seccion-usuario {
+        font-size: 21px;
+    }
+}
+
+
+
+
+
+
+
+
+/* =====================================
+   ESTADÍSTICAS DE SEGURIDAD VIAL
+   DISEÑO CECyTO VIAL
+===================================== */
+
+.estadisticas-page {
+    min-height: 100vh;
+    color: #eaf7f4;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(0,190,150,.14), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0,130,160,.15), transparent 30%),
+        linear-gradient(135deg,#061c25,#082f38,#064b45);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+.estadisticas-page .estadisticas-navbar {
+    background: rgba(3,20,28,.96);
+    border-bottom: 1px solid rgba(66,230,173,.25);
+    padding: 12px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+.estadisticas-navbar .navbar-brand {
+    color: white;
+    font-weight: 800;
+}
+
+.estadisticas-navbar img {
+    border: 2px solid #42e6ad;
+    padding: 2px;
+    transition: .3s;
+}
+
+.estadisticas-navbar img:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.estadisticas-navbar .btn {
+    border-color: #42e6ad;
+    color: #42e6ad;
+    font-weight: 800;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.estadisticas-navbar .btn:hover {
+    background: #42e6ad;
+    color: #07332f;
+    transform: translateY(-3px);
+}
+
+/* ENCABEZADO */
+
+.estadisticas-hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 42px 25px;
+    margin-top: 35px;
+    background: linear-gradient(115deg,#075b50,#087c68,#075b70);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+    animation: entradaUsuario .8s ease;
+}
+
+.estadisticas-hero h1 {
+    color: white;
+    font-size: clamp(27px,4vw,40px);
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.estadisticas-hero p {
+    color: #d4f0e8;
+    font-size: 17px;
+    max-width: 750px;
+    margin: 0 auto 18px;
+}
+
+.estadisticas-etiqueta {
+    color: #8affd4;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.estadisticas-hero .badge {
+    background: linear-gradient(100deg,#0a9b72,#18bd89) !important;
+    padding: 9px 16px;
+    border-radius: 20px;
+}
+
+/* TARJETAS */
+
+.estadistica-card {
+    height: 100%;
+    padding: 25px;
+    background: linear-gradient(145deg,#103943,#092b35);
+    color: white;
+    border: 1px solid rgba(66,230,173,.23);
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.22);
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+    animation: entradaUsuario .8s ease both;
+}
+
+.estadistica-card:hover {
+    transform: translateY(-8px);
+    border-color: #42e6ad;
+    box-shadow: 0 16px 32px rgba(0,0,0,.32);
+}
+
+.estadistica-card p {
+    color: #bdd8d1;
+    font-weight: 600;
+}
+
+.estadistica-card h2 {
+    color: #42e6ad;
+    font-size: 32px;
+    font-weight: 900;
+    margin: 15px 0;
+}
+
+.estadistica-card small {
+    color: #a8c9c0 !important;
+}
+
+.estadistica-icono {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #42e6ad;
+    background: rgba(66,230,173,.10);
+    border: 1px solid rgba(66,230,173,.25);
+    border-radius: 15px;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+/* GRÁFICA Y TABLA */
+
+.estadisticas-contenedor {
+    padding: 28px;
+    margin-bottom: 30px;
+    background: rgba(9,44,53,.85);
+    border: 1px solid rgba(66,230,173,.23);
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.22);
+    animation: entradaUsuario .8s ease;
+}
+
+.estadisticas-contenedor h3 {
+    color: #42e6ad;
+    font-size: 24px;
+    font-weight: 900;
+    border-left: 5px solid #42e6ad;
+    padding-left: 13px;
+    margin-bottom: 25px;
+}
+
+.estadisticas-grafica {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+/* TABLA */
+
+.estadisticas-tabla {
+    color: #eaf7f4 !important;
+    border-color: rgba(66,230,173,.15);
+}
+
+.estadisticas-tabla thead th {
+    background: #075b50;
+    color: #8affd4;
+    border: none;
+    padding: 15px;
+}
+
+.estadisticas-tabla tbody td {
+    background: #103943;
+    color: #eaf7f4;
+    border-color: rgba(66,230,173,.15);
+    padding: 14px;
+}
+
+.estadisticas-tabla tbody tr:hover td {
+    background: #145449;
+    color: white;
+}
+
+/* AVISO */
+
+.estadisticas-aviso {
+    background: rgba(229,167,44,.10);
+    border: 1px solid rgba(255,204,82,.4);
+    border-left: 5px solid #e5a72c;
+    border-radius: 12px;
+    color: #ffe4a3;
+    padding: 18px 20px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.estadisticas-footer {
+    background: #03141c;
+    border-top: 1px solid rgba(66,230,173,.2);
+    color: #b9d5cf;
+    padding: 25px;
+    text-align: center;
+    margin-top: 55px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+    .estadisticas-hero {
+        padding: 28px 18px;
+    }
+
+    .estadisticas-contenedor {
+        padding: 18px;
+    }
+
+    .estadisticas-contenedor h3 {
+        font-size: 20px;
+    }
+
+    .estadisticas-grafica {
+        height: 280px;
+    }
+
+    .estadisticas-navbar .navbar-brand {
+        font-size: 15px;
+    }
+}
+
+
+.estadisticas-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #42e6ad;
+    padding: 2px;
+    background: white;
+    margin-right: 10px;
+    transition: transform .3s ease;
+}
+
+.estadisticas-page .logo-cecyto:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+
+/* =====================================
+   CUESTIONARIOS - CECyTO VIAL
+===================================== */
+
+.cuestionarios-page {
+    min-height: 100vh;
+    color: #eaf7f4;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(0,190,150,.14), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0,130,160,.15), transparent 30%),
+        linear-gradient(135deg, #061c25, #082f38, #064b45);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.cuestionarios-navbar {
+    background: rgba(3,20,28,.96);
+    border-bottom: 1px solid rgba(66,230,173,.25);
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+.cuestionarios-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #42e6ad;
+    padding: 2px;
+    background: white;
+    margin-right: 10px;
+    transition: transform .3s ease;
+}
+
+.cuestionarios-page .logo-cecyto:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.btn-volver-cuestionarios {
+    color: #eaf7f4;
+    border: 1px solid #42e6ad;
+    border-radius: 10px;
+    transition: .3s ease;
+}
+
+.btn-volver-cuestionarios:hover {
+    background: #42e6ad;
+    color: #061c25;
+}
+
+.cuestionarios-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 45px;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #075b50, #087c68, #075b70);
+    box-shadow: 0 15px 35px rgba(0,0,0,.22);
+    animation: entradaUsuario .7s ease both;
+}
+
+.cuestionarios-hero h1 {
+    color: white;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.cuestionarios-hero p {
+    color: #d5f5eb;
+    max-width: 650px;
+    margin-bottom: 0;
+}
+
+.cuestionarios-etiqueta {
+    color: #8affd4;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cuestionarios-hero-icon {
+    font-size: 6rem;
+    color: #8affd4;
+    opacity: .9;
+}
+
+.encabezado-cuestionarios {
+    margin-bottom: 25px;
+}
+
+.encabezado-cuestionarios h2 {
+    color: #eaf7f4;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.encabezado-cuestionarios p {
+    color: #bdd8d1;
+}
+
+.cuestionarios-page #listaCuestionarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.cuestionarios-page #listaCuestionarios .card {
+    background: linear-gradient(145deg, #103943, #092b35);
+    color: #eaf7f4;
+    border: 1px solid rgba(66,230,173,.2);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    animation: entradaUsuario .6s ease both;
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.cuestionarios-page #listaCuestionarios .card:hover {
+    transform: translateY(-7px);
+    border-color: #42e6ad;
+    box-shadow: 0 15px 30px rgba(0,0,0,.3);
+}
+
+.cuestionarios-page #listaCuestionarios .card-body {
+    padding: 25px;
+}
+
+.cuestionarios-page #listaCuestionarios h5 {
+    color: #8affd4;
+    font-weight: 800;
+}
+
+.cuestionarios-page #listaCuestionarios p {
+    color: #bdd8d1;
+}
+
+.cuestionarios-page #listaCuestionarios .btn-primary,
+.btn-enviar-cuestionario {
+    background: linear-gradient(135deg, #e5a72c, #ffcc52);
+    border: none;
+    color: #172a28;
+    font-weight: 800;
+    border-radius: 10px;
+    padding: 10px 18px;
+    transition: .3s ease;
+}
+
+.cuestionarios-page #listaCuestionarios .btn-primary:hover,
+.btn-enviar-cuestionario:hover {
+    transform: translateY(-3px);
+    background: #ffcc52;
+    color: #061c25;
+    box-shadow: 0 7px 18px rgba(229,167,44,.25);
+}
+
+.cuestionario-panel {
+    background: linear-gradient(145deg, #103943, #092b35);
+    border: 1px solid rgba(66,230,173,.3);
+    border-radius: 20px;
+    color: #eaf7f4;
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+    animation: entradaUsuario .5s ease both;
+}
+
+.cuestionario-panel h3 {
+    color: #8affd4;
+    font-weight: 800;
+}
+
+.cuestionario-panel p {
+    color: #bdd8d1;
+}
+
+#preguntas > div {
+    background: rgba(3,20,28,.45);
+    border: 1px solid rgba(66,230,173,.25) !important;
+    border-radius: 13px !important;
+    padding: 20px !important;
+    margin-bottom: 18px !important;
+}
+
+#preguntas h5 {
+    color: #8affd4;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+#preguntas label {
+    display: block;
+    color: #eaf7f4;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(189,216,209,.2) !important;
+    border-radius: 9px;
+    padding: 12px !important;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#preguntas label:hover {
+    background: rgba(66,230,173,.1);
+    border-color: #42e6ad !important;
+}
+
+#preguntas input[type="radio"] {
+    accent-color: #42e6ad;
+}
+
+.btn-cancelar-cuestionario {
+    background: transparent;
+    border: 1px solid #bdd8d1;
+    color: #eaf7f4;
+    border-radius: 10px;
+    padding: 10px 18px;
+}
+
+.btn-cancelar-cuestionario:hover {
+    background: #bdd8d1;
+    color: #061c25;
+}
+
+.resultado-panel {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.resultado-icono {
+    text-align: center;
+    color: #ffcc52;
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+#calificacion {
+    color: #8affd4;
+    font-size: 3rem;
+    font-weight: 900;
+}
+
+#estadoResultado.text-success {
+    color: #8affd4 !important;
+}
+
+#estadoResultado.text-danger {
+    color: #ff9b9b !important;
+}
+
+.cuestionarios-page #mensaje {
+    border-radius: 12px;
+}
+
+.cuestionarios-footer {
+    margin-top: 60px;
+    padding: 22px;
+    text-align: center;
+    background: rgba(3,20,28,.96);
+    color: #bdd8d1;
+    border-top: 1px solid rgba(66,230,173,.2);
+}
+
+@media (max-width: 600px) {
+    .cuestionarios-hero {
+        padding: 28px 22px;
+    }
+
+    .cuestionarios-hero-icon {
+        display: none;
+    }
+
+    .cuestionarios-hero h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* =====================================
+   TIPOGRAFÍA DE CUESTIONARIOS
+===================================== */
+
+.cuestionarios-page {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: .15px;
+    color: #f2fbf8;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Barra de navegación */
+.cuestionarios-navbar .navbar-brand {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+/* Encabezado principal */
+.cuestionarios-hero h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+}
+
+.cuestionarios-hero p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* Títulos de secciones */
+.encabezado-cuestionarios h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -.4px;
+}
+
+/* Tarjetas de cuestionarios */
+.cuestionarios-page #listaCuestionarios h5 {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+.cuestionarios-page #listaCuestionarios p {
+    font-size: .96rem;
+    line-height: 1.8;
+}
+
+/* Botones */
+.cuestionarios-page button,
+.cuestionarios-page a.btn {
+    font-family: 'Inter', sans-serif;
+    font-size: .92rem;
+    font-weight: 700;
+    letter-spacing: .1px;
+}
+
+/* Panel de evaluación */
+.cuestionario-panel {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.cuestionario-panel h3 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* Preguntas */
+#preguntas h5 {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    font-weight: 700;
+}
+
+#preguntas label {
+    font-size: .98rem;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+/* Resultado */
+#calificacion {
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+#estadoResultado {
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+#detalleResultado {
+    font-size: .95rem;
+}
+
+/* Etiquetas pequeñas */
+.cuestionarios-etiqueta {
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+/* Pie de página */
+.cuestionarios-footer {
+    font-size: .9rem;
+    font-weight: 500;
+    letter-spacing: .3px;
+}
+
+@media (max-width: 600px) {
+    .cuestionarios-page {
+        font-size: 15px;
+    }
+
+    .encabezado-cuestionarios h2 {
+        font-size: 1.5rem;
+    }
+
+    #preguntas h5 {
+        font-size: 1rem;
+    }
+}
+
+/* Tipografía de la información de las tarjetas */
+
+.cuestionarios-page #listaCuestionarios .card-body h5 {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #8affd4;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    letter-spacing: -.3px;
+}
+
+.cuestionarios-page #listaCuestionarios .card-body p {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #eaf7f4;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    letter-spacing: .2px;
+}
+
+
+
+
+
+.cuestionarios-page .tarjeta-cuestionario {
+    background: linear-gradient(145deg, #103943, #092b35);
+    border: 1px solid rgba(66, 230, 173, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+.cuestionarios-page .tarjeta-cuestionario:hover {
+    transform: translateY(-6px);
+    border-color: #42e6ad;
+}
+
+.cuestionarios-page .tarjeta-cuestionario .card-body {
+    padding: 25px;
+}
+
+.cuestionarios-page .titulo-cuestionario {
+    color: #8affd4 !important;
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.cuestionarios-page .descripcion-cuestionario {
+    color: #eaf7f4 !important;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.8;
+    opacity: 1 !important;
+    margin-bottom: 20px;
+}
+
+
+
+
+
+
+
+/* =====================================
+   HISTORIAL DE RESULTADOS
+===================================== */
+
+.historial-page {
+    min-height: 100vh;
+    color: #eaf7f4;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(0,190,150,.14), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0,130,160,.15), transparent 30%),
+        linear-gradient(135deg, #061c25, #082f38, #064b45);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Barra de navegación */
+.historial-page nav {
+    background: rgba(3, 20, 28, .96) !important;
+    padding: 12px 25px;
+    border-bottom: 1px solid rgba(66, 230, 173, .25);
+}
+
+.historial-page .logo-cecyto {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #42e6ad;
+    padding: 2px;
+    background: white;
+    margin-right: 10px;
+}
+
+/* Títulos */
+.historial-page h2 {
+    color: #8affd4;
+    font-weight: 800;
+    animation: entradaUsuario .7s ease;
+}
+
+.historial-page main > p {
+    color: #bdd8d1 !important;
+    font-size: 1.05rem;
+}
+
+/* Contenedor de tabla */
+.tabla-historial-contenedor {
+    background: linear-gradient(145deg, #103943, #092b35);
+    border: 1px solid rgba(66, 230, 173, .25);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    animation: entradaUsuario .9s ease;
+}
+
+/* Tabla */
+.historial-page .tabla-historial {
+    margin-bottom: 0;
+    color: #eaf7f4;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+/* Encabezados */
+.historial-page .tabla-historial thead th {
+    background: #075b50;
+    color: #8affd4;
+    font-size: .95rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 17px 12px;
+    border: none;
+    white-space: nowrap;
+}
+
+/* Celdas */
+.historial-page .tabla-historial tbody td {
+    background: #0c3540;
+    color: #eaf7f4;
+    padding: 17px 12px;
+    text-align: center;
+    font-size: .95rem;
+    border-top: 1px solid rgba(66, 230, 173, .12);
+    border-bottom: 1px solid rgba(66, 230, 173, .12);
+}
+
+/* Primera y última celda */
+.historial-page .tabla-historial tbody td:first-child {
+    border-left: 1px solid rgba(66, 230, 173, .2);
+    border-radius: 10px 0 0 10px;
+    font-weight: 700;
+    color: #8affd4;
+}
+
+.historial-page .tabla-historial tbody td:last-child {
+    border-right: 1px solid rgba(66, 230, 173, .2);
+    border-radius: 0 10px 10px 0;
+}
+
+/* Efecto al pasar el cursor */
+.historial-page .tabla-historial tbody tr:hover td {
+    background: #14505a;
+    transition: background .25s ease;
+}
+
+/* Mensaje de estado */
+.historial-page #mensaje {
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 768px) {
+    .tabla-historial-contenedor {
+        padding: 10px;
+    }
+
+    .historial-page .tabla-historial thead th,
+    .historial-page .tabla-historial tbody td {
+        padding: 12px 10px;
+        font-size: .85rem;
+    }
+}
+
+
+
+
+
+
+/* ==========================================
+   INFORMACIÓN INSTITUCIONAL - CECyTO VIAL
+========================================== */
+
+.usuario-page .seccion-institucional {
+    position: relative;
+    padding: 55px 35px;
+    margin-top: 65px !important;
+    border-radius: 25px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 5% 10%,
+            rgba(66, 230, 173, 0.12), transparent 35%),
+        radial-gradient(circle at 95% 90%,
+            rgba(0, 160, 180, 0.13), transparent 35%),
+        linear-gradient(135deg, #082b35, #064b45);
+    border: 1px solid rgba(66, 230, 173, 0.22);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    animation: entradaUsuario 0.8s ease both;
+}
+
+/* Etiqueta superior */
+
+.usuario-page .etiqueta-institucional {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 30px;
+    background: rgba(66, 230, 173, 0.12);
+    border: 1px solid rgba(66, 230, 173, 0.4);
+    color: #8affd4;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Títulos */
+
+.usuario-page .titulo-institucional {
+    color: #8affd4;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 850;
+    line-height: 1.3;
+    text-align: center;
+    text-shadow: 0 3px 15px rgba(66, 230, 173, 0.15);
+}
+
+.usuario-page .descripcion-institucional {
+    max-width: 760px;
+    margin: 18px auto 0;
+    color: #d1e9e2;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Tarjetas */
+
+.usuario-page .tarjeta-institucional {
+    height: 100%;
+    background: linear-gradient(145deg, #103943, #092b35);
+    border: 1px solid rgba(66, 230, 173, 0.22);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+    animation: entradaUsuario 0.8s ease both;
+}
+
+.usuario-page .tarjeta-institucional:hover {
+    transform: translateY(-9px);
+    border-color: #42e6ad;
+    box-shadow: 0 16px 35px rgba(66, 230, 173, 0.16);
+}
+
+.usuario-page .tarjeta-institucional .card-body {
+    padding: 30px;
+}
+
+/* Iconos */
+
+.usuario-page .icono-institucional {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #075b50, #087c68);
+    border: 1px solid rgba(138, 255, 212, 0.35);
+    box-shadow: 0 5px 18px rgba(66, 230, 173, 0.13);
+    transition: transform 0.3s ease;
+}
+
+.usuario-page .icono-institucional i {
+    color: #8affd4;
+    font-size: 2rem;
+}
+
+.usuario-page .tarjeta-institucional:hover .icono-institucional {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* Texto de las tarjetas */
+
+.usuario-page .tarjeta-institucional h4 {
+    color: #8affd4;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.usuario-page .tarjeta-institucional p {
+    color: #eaf7f4;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.85;
+    margin-bottom: 16px;
+}
+
+/* Botones */
+
+.usuario-page .btn-institucional {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 11px 19px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e5a72c, #ffcc52);
+    color: #142c2b;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.usuario-page .btn-institucional:hover {
+    color: #142c2b;
+    background: linear-gradient(135deg, #ffcc52, #ffe08a);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(229, 167, 44, 0.25);
+}
+
+/* Fuentes oficiales */
+
+.usuario-page .fuentes-institucionales {
+    padding: 28px;
+    background: rgba(3, 20, 28, 0.65);
+    border: 1px solid rgba(66, 230, 173, 0.25);
+    border-left: 5px solid #42e6ad;
+    border-radius: 16px;
+}
+
+.usuario-page .fuentes-institucionales h4 {
+    color: #8affd4;
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.usuario-page .fuentes-institucionales ul {
+    padding-left: 22px;
+    margin-bottom: 0;
+}
+
+.usuario-page .fuentes-institucionales li {
+    color: #eaf7f4;
+    padding: 8px 0;
+    line-height: 1.6;
+}
+
+.usuario-page .fuentes-institucionales a {
+    color: #8affd4;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.usuario-page .fuentes-institucionales a:hover {
+    color: #ffcc52;
+    text-decoration: underline;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 768px) {
+
+    .usuario-page .seccion-institucional {
+        padding: 35px 16px;
+        border-radius: 17px;
+    }
+
+    .usuario-page .tarjeta-institucional .card-body {
+        padding: 23px;
+    }
+
+    .usuario-page .titulo-institucional {
+        font-size: 1.7rem;
+    }
+
+    .usuario-page .descripcion-institucional {
+        font-size: 0.95rem;
+    }
+
+    .usuario-page .tarjeta-institucional h4 {
+        font-size: 1.15rem;
+    }
+
+    .usuario-page .fuentes-institucionales {
+        padding: 20px;
+    }
+}
+
+/* Respeta las preferencias de movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+    .usuario-page .seccion-institucional,
+    .usuario-page .tarjeta-institucional {
+        animation: none;
+        transition: none;
+    }
+}

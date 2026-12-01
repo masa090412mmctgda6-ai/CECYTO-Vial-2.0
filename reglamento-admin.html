@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrar Reglamento | CECyTO Vial</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="dashboard-page">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <img src="img/logo.jpeg"
+         alt="Logo CECyTO Vial"
+         class="logo-cecyto">
+        <a class="navbar-brand fw-bold" href="admin.html">
+            CECyTO Vial | Reglamento
+        </a>
+
+        <a href="admin.html" class="btn btn-warning">
+            Regresar al panel
+        </a>
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <h1 class="text-success fw-bold">
+        Administración del reglamento vial
+    </h1>
+
+    <p class="text-muted">
+        Registra y administra los artículos del reglamento
+        de tránsito aplicable en Villa Victoria.
+    </p>
+
+    <div id="mensaje" role="alert"></div>
+
+    <!-- FORMULARIO -->
+    <div class="card shadow-sm mb-5">
+
+        <div class="card-body p-4">
+
+            <h4 class="mb-4" id="tituloFormulario">
+                Registrar nuevo artículo
+            </h4>
+
+            <form id="formReglamento">
+
+                <input type="hidden" id="articuloId">
+
+                <div class="row g-3">
+
+                    <div class="col-md-8">
+                        <label class="form-label">
+                            Título del artículo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="titulo"
+                            class="form-control"
+                            maxlength="200"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            Número de artículo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="numeroArticulo"
+                            class="form-control"
+                            maxlength="30"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">
+                            Descripción
+                        </label>
+
+                        <textarea
+                            id="descripcion"
+                            class="form-control"
+                            rows="2"
+                        ></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">
+                            Contenido del artículo
+                        </label>
+
+                        <textarea
+                            id="contenido"
+                            class="form-control"
+                            rows="5"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">
+                            Fuente oficial o enlace
+                        </label>
+
+                        <input
+                            type="url"
+                            id="fuente"
+                            class="form-control"
+                            placeholder="https://..."
+                        >
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input
+                                type="checkbox"
+                                id="vigente"
+                                class="form-check-input"
+                                checked
+                            >
+
+                            <label class="form-check-label">
+                                Artículo vigente
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+
+                        <button
+                            type="submit"
+                            id="btnGuardar"
+                            class="btn btn-success">
+                            Guardar artículo
+                        </button>
+
+                        <button
+                            type="button"
+                            id="btnCancelar"
+                            class="btn btn-secondary">
+                            Limpiar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- TABLA DE ARTÍCULOS -->
+    <div class="card shadow-sm">
+
+        <div class="card-body p-4">
+
+            <h4 class="mb-4">
+                Artículos registrados
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-striped table-hover">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Número</th>
+                            <th>Título</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaReglamento">
+                        <tr>
+                            <td colspan="4">
+                                Cargando artículos...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<script type="module">
+
+import { supabase } from './js/supabase.js';
+
+const formulario = document.getElementById('formReglamento');
+const tabla = document.getElementById('tablaReglamento');
+const mensaje = document.getElementById('mensaje');
+
+let usuarioActual = null;
+
+// VERIFICAR ADMINISTRADOR
+async function verificarAdmin() {
+
+    const { data: sesion, error: errorSesion } =
+        await supabase.auth.getSession();
+
+    usuarioActual = sesion.session?.user;
+
+    if (errorSesion || !usuarioActual) {
+        window.location.replace('login.html');
+        return false;
+    }
+
+    const { data: perfil, error } = await supabase
+        .from('perfiles')
+        .select('rol')
+        .eq('id', usuarioActual.id)
+        .single();
+
+    if (error || perfil?.rol !== 'administrador') {
+        window.location.replace('login.html');
+        return false;
+    }
+
+    return true;
+}
+
+// MOSTRAR MENSAJES
+function mostrarMensaje(texto, tipo = 'success') {
+
+    mensaje.className = `alert alert-${tipo}`;
+    mensaje.textContent = texto;
+}
+
+// CONSULTAR ARTÍCULOS
+async function cargarReglamento() {
+
+    const { data, error } = await supabase
+        .from('reglamento')
+        .select('*')
+        .order('id', { ascending: true });
+
+    if (error) {
+        mostrarMensaje(error.message, 'danger');
+        return;
+    }
+
+    tabla.replaceChildren();
+
+    if (!data.length) {
+        const fila = document.createElement('tr');
+        const celda = document.createElement('td');
+
+        celda.colSpan = 4;
+        celda.textContent = 'No hay artículos registrados.';
+
+        fila.appendChild(celda);
+        tabla.appendChild(fila);
+
+        return;
+    }
+
+    data.forEach(articulo => {
+
+        const fila = document.createElement('tr');
+
+        const numero = document.createElement('td');
+        numero.textContent = articulo.numero_articulo || '';
+
+        const titulo = document.createElement('td');
+        titulo.textContent = articulo.titulo;
+
+        const estado = document.createElement('td');
+        estado.textContent = articulo.vigente
+            ? 'Vigente'
+            : 'No vigente';
+
+        const acciones = document.createElement('td');
+
+        const editar = document.createElement('button');
+        editar.className = 'btn btn-warning btn-sm me-2';
+        editar.textContent = 'Editar';
+
+        editar.addEventListener('click', () => {
+            editarArticulo(articulo);
+        });
+
+        const eliminar = document.createElement('button');
+        eliminar.className = 'btn btn-danger btn-sm';
+        eliminar.textContent = 'Eliminar';
+
+        eliminar.addEventListener('click', () => {
+            eliminarArticulo(articulo.id);
+        });
+
+        acciones.append(editar, eliminar);
+        fila.append(numero, titulo, estado, acciones);
+
+        tabla.appendChild(fila);
+    });
+}
+
+// REGISTRAR O ACTUALIZAR
+formulario.addEventListener('submit', async (e) => {
+
+    e.preventDefault();
+
+    const id = document.getElementById('articuloId').value;
+
+    const articulo = {
+        titulo: document.getElementById('titulo').value.trim(),
+        numero_articulo: document.getElementById('numeroArticulo').value.trim(),
+        descripcion: document.getElementById('descripcion').value.trim(),
+        contenido: document.getElementById('contenido').value.trim(),
+        fuente_url: document.getElementById('fuente').value.trim() || null,
+        vigente: document.getElementById('vigente').checked
+    };
+
+    if (!articulo.titulo || !articulo.contenido) {
+        mostrarMensaje('Completa los campos obligatorios.', 'warning');
+        return;
+    }
+
+    const boton = document.getElementById('btnGuardar');
+
+    boton.disabled = true;
+
+    try {
+
+        let resultado;
+
+        if (id) {
+
+            resultado = await supabase
+                .from('reglamento')
+                .update(articulo)
+                .eq('id', id)
+                .select('id');
+
+        } else {
+
+            resultado = await supabase
+                .from('reglamento')
+                .insert(articulo)
+                .select('id');
+
+        }
+
+        if (resultado.error) throw resultado.error;
+
+        if (!resultado.data?.length) {
+            throw new Error('No se encontró el artículo para guardar los cambios.');
+        }
+
+        mostrarMensaje(
+            id
+                ? 'Artículo actualizado correctamente.'
+                : 'Artículo registrado correctamente.'
+        );
+
+        limpiarFormulario();
+        await cargarReglamento();
+
+    } catch (error) {
+
+        mostrarMensaje(error.message, 'danger');
+
+    } finally {
+
+        boton.disabled = false;
+
+    }
+
+});
+
+// CARGAR DATOS PARA EDITAR
+function editarArticulo(articulo) {
+
+    document.getElementById('articuloId').value = articulo.id;
+    document.getElementById('titulo').value = articulo.titulo;
+    document.getElementById('numeroArticulo').value =
+        articulo.numero_articulo || '';
+
+    document.getElementById('descripcion').value =
+        articulo.descripcion || '';
+
+    document.getElementById('contenido').value =
+        articulo.contenido;
+
+    document.getElementById('fuente').value =
+        articulo.fuente_url || '';
+
+    document.getElementById('vigente').checked = articulo.vigente;
+
+    document.getElementById('tituloFormulario').textContent =
+        'Editar artículo';
+
+    document.getElementById('btnGuardar').textContent =
+        'Actualizar artículo';
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ELIMINAR ARTÍCULO
+async function eliminarArticulo(id) {
+
+    if (!confirm('¿Estás seguro de eliminar este artículo?')) {
+        return;
+    }
+
+    const { data, error } = await supabase
+        .from('reglamento')
+        .delete()
+        .eq('id', id)
+        .select('id');
+
+    if (error) {
+        mostrarMensaje(error.message, 'danger');
+        return;
+    }
+
+    if (!data?.length) {
+        mostrarMensaje('No se pudo eliminar el artículo.', 'warning');
+        return;
+    }
+
+    mostrarMensaje('Artículo eliminado correctamente.');
+    await cargarReglamento();
+}
+
+// LIMPIAR FORMULARIO
+function limpiarFormulario() {
+
+    formulario.reset();
+
+    document.getElementById('articuloId').value = '';
+    document.getElementById('vigente').checked = true;
+
+    document.getElementById('tituloFormulario').textContent =
+        'Registrar nuevo artículo';
+
+    document.getElementById('btnGuardar').textContent =
+        'Guardar artículo';
+}
+
+document.getElementById('btnCancelar')
+    .addEventListener('click', limpiarFormulario);
+
+// INICIAR
+if (await verificarAdmin()) {
+    await cargarReglamento();
+}
+
+</script>
+
+</body>
+</html>
